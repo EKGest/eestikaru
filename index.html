@@ -253,24 +253,27 @@
   .puuris img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px;}
   @media(min-width:640px){.puuris{grid-template-columns:1fr 1fr;}}
   .tsitaat{margin:0;position:relative;overflow:hidden;background:var(--dark);}
-  .tsitaat>img{width:100%;height:auto;}
+  .tsitaat img{width:100%;height:auto;}
   .tsitaat .wrap{position:relative;margin-top:-56px;padding-bottom:52px;}
   .tsitaat::before{content:"";position:absolute;inset:0;z-index:0;}
   .tsitaat blockquote{margin:0;font-size:23px;line-height:1.42;font-style:italic;color:#F4F1EA;}
   .tsitaat cite{display:block;margin-top:18px;font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--gold-bright);}
-  @media(max-width:759px){.tsitaat>img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);aspect-ratio:1;object-fit:cover;object-position:78% 0;}}
+  @media(max-width:759px){.tsitaat img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);aspect-ratio:1;object-fit:cover;object-position:50% 0;}}
   @media(min-width:760px){
-    .tsitaat>img{height:clamp(420px,46vw,680px);object-fit:cover;object-position:50% 22%;}
-    .tsitaat::before{z-index:1;background:linear-gradient(to right,rgba(6,6,6,.94) 0%,rgba(6,6,6,.86) 34%,rgba(6,6,6,0) 62%);}
+    .tsitaat img{height:clamp(420px,46vw,680px);object-fit:cover;object-position:50% 25%;}
+    .tsitaat::before{z-index:1;background:linear-gradient(to right,rgba(6,6,6,.97) 0%,rgba(6,6,6,.95) 36%,rgba(6,6,6,0) 52%);}
     .tsitaat .wrap{position:absolute;z-index:2;inset:0;margin:0 auto;padding-bottom:0;display:flex;align-items:center;}
-    .tsitaat blockquote{width:44%;font-size:clamp(20px,2.3vw,31px);}
+    .tsitaat blockquote{width:36%;font-size:clamp(20px,2.3vw,31px);}
   }
-  .logod{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px 56px;}
+  .logod{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px 48px;}
   .logod a{display:flex;align-items:center;opacity:.92;transition:opacity .15s ease;}
   .logod a:hover{opacity:1;}
   .logod img{width:230px;height:auto;}
   .logod img.kilp{width:auto;height:92px;}
-  @media(min-width:900px){.logod{flex-wrap:nowrap;justify-content:space-between;}.logod img{width:330px;}.logod img.kilp{height:120px;}}
+  .logod img.lai{width:134px;}
+  .logod img.griff{width:126px;}
+  @media(max-width:480px){.logod{gap:30px 36px;}}
+  @media(min-width:1000px){.logod{flex-wrap:nowrap;justify-content:space-between;gap:24px;}.logod img{width:270px;}.logod img.kilp{height:108px;}.logod img.lai{width:180px;}.logod img.griff{width:160px;}}
   .kaks{display:grid;grid-template-columns:1fr;gap:28px;}
   @media(min-width:760px){.kaks{grid-template-columns:1fr 1fr;}}
   .kaks article:only-child{grid-column:1/-1;}
@@ -280,6 +283,9 @@
   .kaks article>div{padding:24px 22px 28px;}
   .kaks h3{margin:0 0 8px;font-size:24px;font-weight:800;}
   .kaks article p.koht{color:var(--on-dark);font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;line-height:1.5;}
+  .btn-muu{margin-left:8px;border:1px solid var(--gold-bright);color:var(--gold-bright);background:none;}
+  .kaks article p.vihje{margin:18px 0 0;font-size:15px;}
+  @media(max-width:480px){.kaks .btn{display:block;text-align:center;margin:0 0 10px;}}
   .kaks p{margin:0 0 22px;color:var(--muted);font-size:17px;}
   @media(max-width:899px){.hero-photo{margin:0 -24px;}}
   @media(min-width:900px){
@@ -484,7 +490,7 @@
 </section>
 
 <figure class="tsitaat">
-  <img src="pildid/tsitaat.jpg" width="1920" height="1214" alt="Raigo Kutsar vahetult enne puuri astumist" loading="lazy">
+  <picture><source media="(max-width:759px)" srcset="pildid/tsitaat-voit-m.jpg" width="1000" height="1000"><img src="pildid/tsitaat-voit.jpg" width="1920" height="890" alt="Kohtunik tõstab Raigo Kutsari käe võitjana üles" loading="lazy"></picture>
   <div class="wrap">
     <blockquote>
       MMA võlub mind sellepärast, et ma saan oma tehnikatega vastast justkui programmeerida, et saavutada edu. See ei ole ainult sport, see on psühholoogiline duell.
@@ -497,10 +503,12 @@
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Harrastajale</p><h2>Tule trenni</h2></div>
     <div class="kaks">
-      <article><img src="pildid/voit.jpg" alt="Kohtunik tõstab Raigo Kutsari käe võitjana üles" loading="lazy">
+      <article><img src="pildid/tulevoitlus.jpg" alt="Raigo Kutsar puuris, kinnas lõua ees" loading="lazy">
         <div><h3>Eratreening</h3><p>Trenn on kõigile, ka täiesti algajale. Enne kinnitamist küsin sinu kogemuse, eesmärgi ja tervise kohta, sest tahan olla kindel, et olen sinu ja sinu eesmärkide jaoks õige treener.</p>
         <p class="koht">Punane 69, Tallinn<br>Kestus 1 tund</p>
-        <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Vali aeg</a></div></article>
+        <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Vali aeg</a>
+        <a class="btn btn-muu" href="https://cal.com/raigo-kutsar/muu-aeg" target="_blank" rel="noopener">Soovin muud aega</a>
+        <p class="vihje">Kui vabad ajad ei sobi, saada päring endale sobiva ajaga. Vastan e-kirjaga, kas saab või ei saa.</p></div></article>
     </div>
   </div>
 </section>
@@ -527,6 +535,8 @@
     <div class="logod">
       <a href="https://augustsabbe.com" target="_blank" rel="noopener"><img src="pildid/partner-august-sabbe-valge.svg" width="2938" height="242" alt="August Sabbe" loading="lazy"></a>
       <a href="https://heworitz.eu" target="_blank" rel="noopener"><img class="kilp" src="pildid/partner-heworitz.png" width="168" height="216" alt="Heworitz Technics" loading="lazy"></a>
+      <a href="https://vulfram.com" target="_blank" rel="noopener"><img class="lai" src="pildid/partner-vulfram.png" width="760" height="275" alt="Vulfram" loading="lazy"></a>
+      <a href="https://griffpower.ee" target="_blank" rel="noopener"><img class="lai griff" src="pildid/partner-griffpower.png" width="800" height="206" alt="GriffPower" loading="lazy"></a>
       <a href="https://karugrupp.ee" target="_blank" rel="noopener"><img class="kilp" src="pildid/partner-rgk-valge.svg" alt="RGK Karu Grupp" loading="lazy"></a>
     </div>
   </div>
