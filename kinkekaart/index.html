@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0a0a">
+<title>Kinkekaardi tegemine</title><link rel="icon" href="../pildid/ikoon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#f4f1ea;font:500 17px/1.45 Archivo,Montserrat,Arial,sans-serif}
+main{max-width:620px;margin:auto;padding:22px 18px 60px}h1{font-size:26px;font-weight:900;margin:0 0 16px}h2{font-size:19px;margin:38px 0 10px}
+canvas{width:100%;height:auto;display:block;border:1px solid #3a3017}
+label{display:block;margin:18px 0 6px;font-weight:700}input,select{width:100%;font:inherit;padding:13px;background:#171511;color:#fff;border:1px solid #5a4b22;border-radius:4px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:14px}button{font:700 17px Archivo,Arial,sans-serif;padding:15px 18px;border-radius:4px;border:0;cursor:pointer}
+#saada{width:100%;margin-top:24px;background:#F0CB4E;color:#111}#teade{min-height:26px;margin:12px 0 0;color:#F0CB4E}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #33290f}li small{display:block;color:#aaa294}
+li button{background:none;color:#F0CB4E;border:1px solid #F0CB4E;padding:9px 12px;font-size:15px}li.k{opacity:.55}.m{color:#aaa294;font-size:15px}
+</style></head><body><main>
+<h1>Tee kinkekaart</h1>
+<canvas id="c" width="1600" height="900" role="img" aria-label="Kinkekaardi eelvaade"></canvas>
+<form id="f" autocomplete="off">
+<label for="kellele">Kellele</label><input id="kellele" maxlength="32" placeholder="Kingisaaja nimi">
+<label for="kellelt">Kellelt (võib tühjaks jätta)</label><input id="kellelt" maxlength="32">
+<div class="paar"><div><label for="liik">Trenn</label><select id="liik"><option value="1">Ühele</option><option value="2">Kahele</option></select></div>
+<div><label for="keel">Kaardi keel</label><select id="keel"><option value="et">Eesti</option><option value="ru">Vene</option><option value="en">Inglise</option></select></div>
+<div><label for="kuni">Kehtib kuni</label><input id="kuni" type="date" required></div>
+<div><label for="nr">Number</label><input id="nr" readonly></div></div>
+<button id="saada" type="submit">Saada või salvesta PDF</button><p id="teade" role="status"></p></form>
+<h2>Tehtud kaardid</h2><ul id="list"></ul><p class="m">Nimekiri on ainult selles telefonis ja brauseris.</p>
+</main><script>
+const QR={"et": ["11111110011100100010001111111", "10000010100101101110101000001", "10111010110100011000101011101", "10111010111011001101101011101", "10111010010011001001001011101", "10000010000100001000101000001", "11111110101010101010101111111", "00000000111100101001100000000", "10000010100011110101011001110", "00010101010011110001000110110", "01001011110011110000110000000", "01000101111100010011111101000", "10011110000010010001101100001", "10000100111000011001101010011", "00110110111111110110101011100", "01110000111000000000110100101", "10100111001100011101000001100", "10111100001100011011101110111", "11100111101011110111000011001", "10001001000110000000010010000", "10010011110100010100111110111", "00000000110101110000100011000", "11111110001111110111101011100", "10000010010111010011100010000", "10111010000101010011111111010", "10111010000100011110100001101", "10111010011101011100011111110", "10000010011000000001010101101", "11111110100111010101001010100"], "ru": ["111111101001100001110001001111111", "100000100111011111001010001000001", "101110100001001101111101101011101", "101110100001001110010010101011101", "101110101001011011100001001011101", "100000101000000010000010001000001", "111111101010101010101010101111111", "000000000011000100000110000000000", "011111110000011101000010100110001", "101111010111010000111001001101111", "001110111100010110101100100010110", "000110001001011110011111001011100", "100101111100110000100011110011010", "010101010001001011000001001000111", "011100101110000001001110011001010", "001111011011000101001110011001100", "010000110100110001100000110110001", "011011001001011000011001101101111", "101011100011001000001010100110110", "110100000000100010100100010111110", "100110110100011111111011110111010", "100101000111100101011001011000101", "101001111001101001000010100011110", "100111000000001110110111111011111", "101001111110100100000010111111001", "000000001011001111011110100010111", "111111101111001011001011101010110", "100000101011100101100111100011111", "101110101011100111101000111111001", "101110101101000100011101110010101", "101110101010100101001000101100000", "100000101101110010101101010010100", "111111100110001101110011100100010"], "en": ["111111100001101101101101001111111", "100000100111010011010110001000001", "101110101110100110011110001011101", "101110100100010111110001001011101", "101110101100100011111101001011101", "100000101100111100011110001000001", "111111101010101010101010101111111", "000000000000100001100101100000000", "010010101101000001011110110110100", "010011001011011100100101010001100", "101101111101101101001111000001010", "100101001010100101111100101000000", "011101100110010100111111101111001", "010000011111110111011101010100100", "110111110100100110100101111010110", "100100011000000100111101111010000", "000100111001101101101100101010010", "000111010001010100000101110001100", "101000100100100011101001000101010", "010110000101011000000111110100010", "001111100110011001001111101011001", "100100010000011101000101000100110", "001110100010001010101001000000010", "001000000010101011001100011000011", "111101110011111000011110111111010", "000000001011010011000010100010100", "111111100100111001101000101011010", "100000100110000110100100100010011", "101110101001100000011100111111010", "101110100001110000100001101110110", "101110100000100100101011001111100", "100000101111110101001110110001000", "111111100011010001101111111000001"]};
+const T={et:{k:'KINKEKAART',t:['ERATRENN','TRENN KAHELE'],s:'Raigo Kutsariga, 1 tund',a:'Kellele',b:'Kellelt',v:'Kehtib kuni',n:'Kaardi number',q:['Vali aeg siit ja kirjuta','lisamärkmetesse kaardi number.']},
+ru:{k:'ПОДАРОЧНАЯ КАРТА',t:['ТРЕНИРОВКА','ТРЕНИРОВКА НА ДВОИХ'],s:'С Райго Кутсаром, 1 час',a:'Кому',b:'От кого',v:'Действует до',n:'Номер карты',q:['Выбери время здесь и укажи','номер карты в примечаниях.']},
+en:{k:'GIFT CARD',t:['PRIVATE TRAINING','TRAINING FOR TWO'],s:'With Raigo Kutsar, 1 hour',a:'To',b:'From',v:'Valid until',n:'Card number',q:['Pick a time here and put the','card number in the notes.']}};
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),HOID='kinkekaardid';
+const loe=()=>{try{return JSON.parse(localStorage.getItem(HOID))||[]}catch(e){return[]}};
+const pane=a=>{try{localStorage.setItem(HOID,JSON.stringify(a));return true}catch(e){return false}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const kuup=s=>s?s.split('-').reverse().join('.'):'';
+function uusNr(){const t='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(4)),d=new Date();
+ $('nr').value='EK'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+[...r].map(v=>t[v%32]).join('')}
+const pilt=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+let foto,logo;
+function kiri(t,X,Y,s,w,v,max){do{x.font=w+' '+s+'px Archivo, Montserrat, Arial, sans-serif';s-=2}while(max&&x.measureText(t).width>max&&s>20);x.fillStyle=v;x.fillText(t,X,Y)}
+function joonista(){const L=T[$('keel').value];x.fillStyle='#0a0a0a';x.fillRect(0,0,1600,900);
+ if(foto){const h=900,w=foto.width*h/foto.height;x.drawImage(foto,1600-w,0,w,h);const g=x.createLinearGradient(1600-w,0,1600-w+430,0);g.addColorStop(0,'#0a0a0a');g.addColorStop(1,'rgba(10,10,10,0)');x.fillStyle=g;x.fillRect(1600-w-1,0,432,900);
+  const g2=x.createLinearGradient(0,560,0,900);g2.addColorStop(0,'rgba(10,10,10,0)');g2.addColorStop(1,'rgba(10,10,10,.95)');x.fillStyle=g2;x.fillRect(0,560,1600,340)}
+ if(logo)x.drawImage(logo,80,64,343,140);
+ kiri(L.k,80,300,40,700,'#F0CB4E');kiri(L.t[$('liik').value-1],76,392,96,900,'#fff',790);kiri(L.s,80,446,34,500,'#d8d2c4');
+ const n=$('kellele').value.trim(),m=$('kellelt').value.trim();
+ kiri(L.a,80,536,26,500,'#aaa294');kiri(n||'________________',80,584,46,700,'#fff',760);
+ if(m){kiri(L.b,80,640,26,500,'#aaa294');kiri(m,80,682,36,700,'#fff',760)}
+ kiri(L.v,80,758,26,500,'#aaa294');kiri(kuup($('kuni').value),80,802,38,700,'#F0CB4E');
+ kiri(L.n,380,758,26,500,'#aaa294');kiri($('nr').value,380,802,38,700,'#F0CB4E');
+ kiri('Punane 69, Tallinn   ·   eestikaru.ee',80,856,26,500,'#d8d2c4');
+ const q=QR[$('keel').value],p=6,s=q.length*p,X=1600-60-s-24,Y=900-150-s-24;x.fillStyle='#fff';x.fillRect(X,Y,s+24,s+24);x.fillStyle='#000';q.forEach((r,i)=>[...r].forEach((v,j)=>{if(v==='1')x.fillRect(X+12+j*p,Y+12+i*p,p,p)}));
+ x.textAlign='right';L.q.forEach((r,i)=>kiri(r,1540,808+i*36,26,500,'#fff'));x.textAlign='left'}
+function pdf(){const b=atob(c.toDataURL('image/jpeg',.93).split(',')[1]),W=595.28,H=W*9/16,o=[];let s='%PDF-1.4\n';
+ const lisa=t=>{o.push(s.length);s+=o.length+' 0 obj\n'+t+'\nendobj\n'};const sisu=`q ${W} 0 0 ${H.toFixed(2)} 0 0 cm /I Do Q`;
+ lisa('<</Type/Catalog/Pages 2 0 R>>');lisa('<</Type/Pages/Kids[3 0 R]/Count 1>>');lisa(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H.toFixed(2)}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
+ lisa(`<</Type/XObject/Subtype/Image/Width 1600/Height 900/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n${b}\nendstream`);lisa(`<</Length ${sisu.length}>>\nstream\n${sisu}\nendstream`);
+ const a=s.length;s+=`xref\n0 6\n0000000000 65535 f \n`+o.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${a}\n%%EOF`;
+ return new Blob([Uint8Array.from(s,k=>k.charCodeAt(0))],{type:'application/pdf'})}
+function list(){const a=loe(),u=$('list');u.textContent='';if(!a.length){const l=document.createElement('li');l.textContent='Ühtegi kaarti veel ei ole.';u.append(l)}
+ a.forEach((k,i)=>{const l=document.createElement('li'),d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('button');if(k.kasutatud)l.className='k';
+  d.textContent=k.nr+'  '+k.kellele;s.textContent=(k.liik==='2'?'Kahele, ':'Ühele, ')+(k.kasutatud?'kasutatud '+kuup(k.kasutatud):(k.kuni<iso(new Date())?'aegus ':'kehtib kuni ')+kuup(k.kuni));d.append(s);b.type='button';b.textContent=k.kasutatud?'Võta tagasi':'Kasutatud';
+  b.onclick=()=>{const v=loe(),e=v.find(z=>z.nr===k.nr);if(e){e.kasutatud=e.kasutatud?'':iso(new Date());pane(v)}list()};l.append(d,b);u.append(l)})}
+function algus(){const d=new Date();d.setMonth(d.getMonth()+12);$('kuni').value=iso(d);$('kuni').min=iso(new Date());uusNr()}
+$('f').addEventListener('input',joonista);
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(!$('kellele').value.trim()){$('teade').textContent='Kirjuta kingisaaja nimi.';$('kellele').focus();return}
+ joonista();const nr=$('nr').value,f=new File([pdf()],'kinkekaart-'+nr+'.pdf',{type:'application/pdf'});let ok=true;
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(v){ok=false;if(v.name!=='AbortError'){lae(f);ok=true}}}else lae(f);
+ if(!ok){$('teade').textContent='Kaarti ei saadetud.';return}
+ const a=loe();a.unshift({nr,kellele:$('kellele').value.trim(),liik:$('liik').value,kuni:$('kuni').value,kasutatud:''});const h=pane(a);list();
+ $('teade').textContent=h?'Kaart '+nr+' on valmis ja nimekirjas.':'Kaart '+nr+' on valmis, aga nimekirja salvestada ei saanud.';uusNr();$('kellele').value='';$('kellelt').value=''});
+function lae(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+algus();list();joonista();
+Promise.all([pilt('kaart.jpg'),pilt('../pildid/logo-kuldne.svg'),document.fonts.load('900 90px Archivo'),document.fonts.load('700 40px Archivo'),document.fonts.load('500 30px Archivo'),document.fonts.load('900 90px Montserrat','Ж'),document.fonts.load('700 40px Montserrat','Ж'),document.fonts.load('500 30px Montserrat','Ж')].map(p=>p.catch?p.catch(()=>null):p)).then(r=>{foto=r[0];logo=r[1];joonista()});
+</script></body></html>
