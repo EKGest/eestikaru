@@ -522,7 +522,7 @@
       <article><img src="pildid/tulevoitlus.jpg" alt="Raigo Kutsar puuris, kinnas lõua ees" loading="lazy">
         <div><h3>Eratreening</h3><p>Trenn on kõigile, ka täiesti algajale. Enne kinnitamist küsin sinu kogemuse, eesmärgi ja tervise kohta, sest tahan olla kindel, et olen sinu ja sinu eesmärkide jaoks õige treener.</p>
         <p class="koht">Punane 69, Tallinn<br>Kestus 1 tund</p>
-        <p>Võid tulla ka sõbraga, trenn on siis kahele korraga.</p>
+        <p>Võid tulla ka sõpradega, kokku kuni neljakesi.</p>
         <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Vali aeg</a>
         <a class="btn btn-muu" href="https://cal.com/raigo-kutsar/muu-aeg" target="_blank" rel="noopener">Soovin muud aega</a>
         <p class="vihje">Kui vabad ajad ei sobi, saada päring endale sobiva ajaga. Vastan e-kirjaga, kas saab või ei saa.</p>
@@ -534,8 +534,9 @@
           <label><input type="radio" name="kujundus" value="2"><img src="pildid/kinkekaart-2-et.jpg" width="960" height="540" alt="Kujundus 2, areen" loading="lazy"></label>
           <label><input type="radio" name="kujundus" value="3"><img src="pildid/kinkekaart-3-et.jpg" width="960" height="540" alt="Kujundus 3, karu" loading="lazy"></label>
         </div>
+        <label class="mitu">Mitmele inimesele <select id="kk-inim"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
         <label class="mitu">Mitu trenni <select id="kk-arv"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Kingi%20trenn&amp;body=Tere%2C%20Raigo%21%0D%0A%0D%0ASoovin%20kinkida%20eratreeningu.%0D%0AKaardi%20kujundus%3A%201%0D%0ATrennide%20arv%3A%201%0D%0AKellele%20%28nimi%20kaardile%29%3A%20%0D%0AKellelt%20%28nimi%20kaardile%29%3A%20%0D%0A%C3%9Chele%20v%C3%B5i%20kahele%3A%20%0D%0A">Kingi trenn</a></div></div></article>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Kingi%20trenn&amp;body=Tere%2C%20Raigo%21%0D%0A%0D%0ASoovin%20kinkida%20eratreeningu.%0D%0AKaardi%20kujundus%3A%201%0D%0ATrennide%20arv%3A%201%0D%0AInimeste%20arv%3A%201%0D%0AKellele%20%28nimi%20kaardile%29%3A%20%0D%0AKellelt%20%28nimi%20kaardile%29%3A%20%0D%0A">Kingi trenn</a></div></div></article>
     </div>
   </div>
 </section>
@@ -633,10 +634,10 @@
 </footer>
 
 <script>
-  // Kinkekaardi valik: suur näidis ning kirjas kujunduse ja trennide arvu rida (selles järjekorras).
+  // Kinkekaardi valik: suur näidis ning kirjas kujunduse trennide ja inimeste arvu rida (selles järjekorras).
   document.querySelector(".kingi").addEventListener("change", function(){
     var k = document.querySelector(".kk input:checked"), a = document.getElementById("kingi"), i = 0;
-    var v = [k.value, document.getElementById("kk-arv").value];
+    var v = [k.value, document.getElementById("kk-arv").value, document.getElementById("kk-inim").value];
     document.getElementById("kk-suur").src = k.nextElementSibling.src;
     a.href = a.href.replace(/%3A%20[0-9]+%0D/g, function(){ return "%3A%20" + v[i++] + "%0D"; });
   });

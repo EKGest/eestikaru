@@ -522,7 +522,7 @@
       <article><img src="../pildid/tulevoitlus.jpg" alt="Raigo Kutsar in the cage, glove at his chin" loading="lazy">
         <div><h3>Private training</h3><p>Training is for everyone, complete beginners included. Before I confirm, I ask about your experience, goals and health, because I want to be sure I am the right coach for you and your goals.</p>
         <p class="koht">Punane 69, Tallinn<br>1 hour</p>
-        <p>You can bring a friend and train together.</p>
+        <p>You can bring friends, up to four people in total.</p>
         <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening-en" target="_blank" rel="noopener">Pick a time</a>
         <a class="btn btn-muu" href="https://cal.com/raigo-kutsar/muu-aeg-en" target="_blank" rel="noopener">Request another time</a>
         <p class="vihje">If the open times do not suit you, send a request for one that does. I will answer by email either way.</p>
@@ -534,8 +534,9 @@
           <label><input type="radio" name="kujundus" value="2"><img src="../pildid/kinkekaart-2-en.jpg" width="960" height="540" alt="Design 2, arena" loading="lazy"></label>
           <label><input type="radio" name="kujundus" value="3"><img src="../pildid/kinkekaart-3-en.jpg" width="960" height="540" alt="Design 3, bear" loading="lazy"></label>
         </div>
+        <label class="mitu">For how many people <select id="kk-inim"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
         <label class="mitu">How many sessions <select id="kk-arv"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Gift%20a%20training%20session&amp;body=Hi%20Raigo%2C%0D%0A%0D%0AI%20would%20like%20to%20gift%20a%20private%20training%20session.%0D%0ACard%20design%3A%201%0D%0ANumber%20of%20sessions%3A%201%0D%0ATo%20%28name%20on%20the%20card%29%3A%20%0D%0AFrom%20%28name%20on%20the%20card%29%3A%20%0D%0AFor%20one%20or%20for%20two%3A%20%0D%0A">Gift a session</a></div></div></article>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Gift%20a%20training%20session&amp;body=Hi%20Raigo%2C%0D%0A%0D%0AI%20would%20like%20to%20gift%20a%20private%20training%20session.%0D%0ACard%20design%3A%201%0D%0ANumber%20of%20sessions%3A%201%0D%0ANumber%20of%20people%3A%201%0D%0ATo%20%28name%20on%20the%20card%29%3A%20%0D%0AFrom%20%28name%20on%20the%20card%29%3A%20%0D%0A">Gift a session</a></div></div></article>
     </div>
   </div>
 </section>
@@ -635,7 +636,7 @@
 <script>
   document.querySelector(".kingi").addEventListener("change", function(){
     var k = document.querySelector(".kk input:checked"), a = document.getElementById("kingi"), i = 0;
-    var v = [k.value, document.getElementById("kk-arv").value];
+    var v = [k.value, document.getElementById("kk-arv").value, document.getElementById("kk-inim").value];
     document.getElementById("kk-suur").src = k.nextElementSibling.src;
     a.href = a.href.replace(/%3A%20[0-9]+%0D/g, function(){ return "%3A%20" + v[i++] + "%0D"; });
   });
