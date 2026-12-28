@@ -279,6 +279,7 @@
   .kaks{display:grid;grid-template-columns:1fr;gap:28px;}
   @media(min-width:760px){.kaks{grid-template-columns:1fr 1fr;}}
   .kaks article:only-child{grid-column:1/-1;}
+  .kaks article:only-child>img{align-self:start;}
   @media(min-width:760px){.kaks article:only-child{display:grid;grid-template-columns:1fr 1fr;align-items:center;}}
   .kaks article{background:var(--surface);border:1px solid var(--line);}
   .kaks article>img{width:100%;aspect-ratio:1;object-fit:cover;}
@@ -289,6 +290,13 @@
   .kingi{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
   .kingi h4{margin:0 0 8px;font-family:"Archivo",sans-serif;font-size:19px;font-weight:800;}
   .kingi .btn-muu{margin-left:0;}
+  .kingi p.vali{margin:0 0 10px;color:var(--on-dark);font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;}
+  .kingi img{display:block;width:100%;height:auto;border:1px solid var(--line);}
+  .kk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px;}
+  .kk label{position:relative;cursor:pointer;}
+  .kk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+  .kk input:checked+img{outline:2px solid var(--gold-bright);}
+  .kk input:focus-visible+img{outline:3px solid #fff;outline-offset:2px;}
   .kaks article p.vihje{margin:18px 0 0;font-size:15px;}
   @media(max-width:480px){.kaks .btn{display:block;text-align:center;margin:0 0 10px;}}
   .kaks p{margin:0 0 22px;color:var(--muted);font-size:17px;}
@@ -517,7 +525,14 @@
         <a class="btn btn-muu" href="https://cal.com/raigo-kutsar/muu-aeg" target="_blank" rel="noopener">Soovin muud aega</a>
         <p class="vihje">Kui vabad ajad ei sobi, saada päring endale sobiva ajaga. Vastan e-kirjaga, kas saab või ei saa.</p>
         <div class="kingi"><h4>Kinkekaart</h4><p>Kingi trenn sõbrale või pereliikmele. Saada mulle kiri ja vastan, kuidas kinkekaardi saad.</p>
-        <a class="btn btn-muu" href="mailto:kutsarraigo@gmail.com?subject=Kingi%20trenn&amp;body=Tere%2C%20Raigo%21%0D%0A%0D%0ASoovin%20kinkida%20eratreeningu.%0D%0AKellele%20%28nimi%20kaardile%29%3A%20%0D%0AKellelt%20%28nimi%20kaardile%29%3A%20%0D%0A%C3%9Chele%20v%C3%B5i%20kahele%3A%20%0D%0A">Kingi trenn</a></div></div></article>
+        <p class="vali">Vali kujundus</p>
+        <img id="kk-suur" src="pildid/kinkekaart-1-et.jpg" width="960" height="540" alt="Valitud kinkekaardi näidis" loading="lazy">
+        <div class="kk" role="radiogroup" aria-label="Kaardi kujundus">
+          <label><input type="radio" name="kujundus" value="1" checked><img src="pildid/kinkekaart-1-et.jpg" width="960" height="540" alt="Kujundus 1, portree" loading="lazy"></label>
+          <label><input type="radio" name="kujundus" value="2"><img src="pildid/kinkekaart-2-et.jpg" width="960" height="540" alt="Kujundus 2, areen" loading="lazy"></label>
+          <label><input type="radio" name="kujundus" value="3"><img src="pildid/kinkekaart-3-et.jpg" width="960" height="540" alt="Kujundus 3, karu" loading="lazy"></label>
+        </div>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Kingi%20trenn&amp;body=Tere%2C%20Raigo%21%0D%0A%0D%0ASoovin%20kinkida%20eratreeningu.%0D%0AKaardi%20kujundus%3A%201%0D%0AKellele%20%28nimi%20kaardile%29%3A%20%0D%0AKellelt%20%28nimi%20kaardile%29%3A%20%0D%0A%C3%9Chele%20v%C3%B5i%20kahele%3A%20%0D%0A">Kingi trenn</a></div></div></article>
     </div>
   </div>
 </section>
@@ -615,6 +630,13 @@
 </footer>
 
 <script>
+  // Kinkekaardi kujunduse valik: suur näidis ja kirja rida.
+  document.querySelector(".kk").addEventListener("change", function(e){
+    document.getElementById("kk-suur").src = e.target.nextElementSibling.src;
+    var a = document.getElementById("kingi");
+    a.href = a.href.replace(/(%3A%20)[123](%0D)/, "$1" + e.target.value + "$2");
+  });
+
   // Matšivideo laeb YouTube'ist alles siis, kui seda vajutatakse.
   document.querySelector(".mangi").addEventListener("click", function(e){
     e.preventDefault();

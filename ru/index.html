@@ -279,6 +279,7 @@
   .kaks{display:grid;grid-template-columns:1fr;gap:28px;}
   @media(min-width:760px){.kaks{grid-template-columns:1fr 1fr;}}
   .kaks article:only-child{grid-column:1/-1;}
+  .kaks article:only-child>img{align-self:start;}
   @media(min-width:760px){.kaks article:only-child{display:grid;grid-template-columns:1fr 1fr;align-items:center;}}
   .kaks article{background:var(--surface);border:1px solid var(--line);}
   .kaks article>img{width:100%;aspect-ratio:1;object-fit:cover;}
@@ -289,6 +290,13 @@
   .kingi{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
   .kingi h4{margin:0 0 8px;font-family:"Archivo","Montserrat",sans-serif;font-size:19px;font-weight:800;}
   .kingi .btn-muu{margin-left:0;}
+  .kingi p.vali{margin:0 0 10px;color:var(--on-dark);font-family:"Archivo","Montserrat",sans-serif;font-weight:700;font-size:15px;}
+  .kingi img{display:block;width:100%;height:auto;border:1px solid var(--line);}
+  .kk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px;}
+  .kk label{position:relative;cursor:pointer;}
+  .kk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+  .kk input:checked+img{outline:2px solid var(--gold-bright);}
+  .kk input:focus-visible+img{outline:3px solid #fff;outline-offset:2px;}
   .kaks article p.vihje{margin:18px 0 0;font-size:15px;}
   @media(max-width:480px){.kaks .btn{display:block;text-align:center;margin:0 0 10px;}}
   .kaks p{margin:0 0 22px;color:var(--muted);font-size:17px;}
@@ -518,7 +526,14 @@
         <a class="btn btn-muu" href="https://cal.com/raigo-kutsar/muu-aeg-ru" target="_blank" rel="noopener">Хочу другое время</a>
         <p class="vihje">Если свободное время не подходит, отправь запрос на удобное тебе время. Я отвечу на почту, получится или нет.</p>
         <div class="kingi"><h4>Подарочная карта</h4><p>Подари тренировку другу или близкому человеку. Напиши мне, и я отвечу, как получить подарочную карту.</p>
-        <a class="btn btn-muu" href="mailto:kutsarraigo@gmail.com?subject=%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA&amp;body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%A0%D0%B0%D0%B9%D0%B3%D0%BE%21%0D%0A%0D%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D1%83.%0D%0A%D0%9A%D0%BE%D0%BC%D1%83%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%9E%D1%82%20%D0%BA%D0%BE%D0%B3%D0%BE%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%94%D0%BB%D1%8F%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85%3A%20%0D%0A">Подарить тренировку</a></div></div></article>
+        <p class="vali">Выбери дизайн</p>
+        <img id="kk-suur" src="../pildid/kinkekaart-1-ru.jpg" width="960" height="540" alt="Образец выбранной карты" loading="lazy">
+        <div class="kk" role="radiogroup" aria-label="Дизайн карты">
+          <label><input type="radio" name="kujundus" value="1" checked><img src="../pildid/kinkekaart-1-ru.jpg" width="960" height="540" alt="Дизайн 1, портрет" loading="lazy"></label>
+          <label><input type="radio" name="kujundus" value="2"><img src="../pildid/kinkekaart-2-ru.jpg" width="960" height="540" alt="Дизайн 2, арена" loading="lazy"></label>
+          <label><input type="radio" name="kujundus" value="3"><img src="../pildid/kinkekaart-3-ru.jpg" width="960" height="540" alt="Дизайн 3, медведь" loading="lazy"></label>
+        </div>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA&amp;body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%A0%D0%B0%D0%B9%D0%B3%D0%BE%21%0D%0A%0D%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D1%83.%0D%0A%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%3A%201%0D%0A%D0%9A%D0%BE%D0%BC%D1%83%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%9E%D1%82%20%D0%BA%D0%BE%D0%B3%D0%BE%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%94%D0%BB%D1%8F%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85%3A%20%0D%0A">Подарить тренировку</a></div></div></article>
     </div>
   </div>
 </section>
@@ -616,6 +631,11 @@
 </footer>
 
 <script>
+  document.querySelector(".kk").addEventListener("change", function(e){
+    document.getElementById("kk-suur").src = e.target.nextElementSibling.src;
+    var a = document.getElementById("kingi");
+    a.href = a.href.replace(/(%3A%20)[123](%0D)/, "$1" + e.target.value + "$2");
+  });
   document.querySelector(".mangi").addEventListener("click", function(e){
     e.preventDefault();
     var f = document.createElement("iframe");

@@ -17,6 +17,7 @@ li button{background:none;color:#F0CB4E;border:1px solid #F0CB4E;padding:9px 12p
 <form id="f" autocomplete="off">
 <label for="kellele">Kellele</label><input id="kellele" maxlength="32" placeholder="Kingisaaja nimi">
 <label for="kellelt">Kellelt (võib tühjaks jätta)</label><input id="kellelt" maxlength="32">
+<label for="kujundus">Kujundus</label><select id="kujundus"><option value="1">1, portree</option><option value="2">2, areen</option><option value="3">3, karu</option></select>
 <div class="paar"><div><label for="liik">Trenn</label><select id="liik"><option value="1">Ühele</option><option value="2">Kahele</option></select></div>
 <div><label for="keel">Kaardi keel</label><select id="keel"><option value="et">Eesti</option><option value="ru">Vene</option><option value="en">Inglise</option></select></div>
 <div><label for="kuni">Kehtib kuni</label><input id="kuni" type="date" required></div>
@@ -36,12 +37,13 @@ const kuup=s=>s?s.split('-').reverse().join('.'):'';
 function uusNr(){const t='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(4)),d=new Date();
  $('nr').value='EK'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+[...r].map(v=>t[v%32]).join('')}
 const pilt=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
-let foto,logo;
+let fotod=[],logo,karu;
 function kiri(t,X,Y,s,w,v,max){do{x.font=w+' '+s+'px Archivo, Montserrat, Arial, sans-serif';s-=2}while(max&&x.measureText(t).width>max&&s>20);x.fillStyle=v;x.fillText(t,X,Y)}
 function joonista(){const L=T[$('keel').value];x.fillStyle='#0a0a0a';x.fillRect(0,0,1600,900);
- if(foto){const h=900,w=foto.width*h/foto.height;x.drawImage(foto,1600-w,0,w,h);const g=x.createLinearGradient(1600-w,0,1600-w+430,0);g.addColorStop(0,'#0a0a0a');g.addColorStop(1,'rgba(10,10,10,0)');x.fillStyle=g;x.fillRect(1600-w-1,0,432,900);
+ const V=+$('kujundus').value,foto=fotod[V-1];if(foto){const h=900,w=foto.width*h/foto.height;x.drawImage(foto,1600-w,0,w,h);const g=x.createLinearGradient(1600-w,0,1600-w+430,0);g.addColorStop(0,'#0a0a0a');g.addColorStop(1,'rgba(10,10,10,0)');x.fillStyle=g;x.fillRect(1600-w-1,0,432,900);
   const g2=x.createLinearGradient(0,560,0,900);g2.addColorStop(0,'rgba(10,10,10,0)');g2.addColorStop(1,'rgba(10,10,10,.95)');x.fillStyle=g2;x.fillRect(0,560,1600,340)}
- if(logo)x.drawImage(logo,80,64,343,140);
+ if(V===3&&karu){const g=x.createRadialGradient(1170,400,40,1170,400,620);g.addColorStop(0,'rgba(212,169,45,.3)');g.addColorStop(1,'rgba(212,169,45,0)');x.fillStyle=g;x.fillRect(500,0,1100,900);x.drawImage(karu,880,70,616,670)}
+ if(logo)V===3?x.drawImage(logo,logo.width*.4,0,logo.width*.6,logo.height,74,64,206,140):x.drawImage(logo,80,64,343,140);
  kiri(L.k,80,300,40,700,'#F0CB4E');kiri(L.t[$('liik').value-1],76,392,96,900,'#fff',790);kiri(L.s,80,446,34,500,'#d8d2c4');
  const n=$('kellele').value.trim(),m=$('kellelt').value.trim();
  kiri(L.a,80,536,26,500,'#aaa294');kiri(n||'________________',80,584,46,700,'#fff',760);
@@ -67,9 +69,9 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if(!$('kellele').v
  joonista();const nr=$('nr').value,f=new File([pdf()],'kinkekaart-'+nr+'.pdf',{type:'application/pdf'});let ok=true;
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(v){ok=false;if(v.name!=='AbortError'){lae(f);ok=true}}}else lae(f);
  if(!ok){$('teade').textContent='Kaarti ei saadetud.';return}
- const a=loe();a.unshift({nr,kellele:$('kellele').value.trim(),liik:$('liik').value,kuni:$('kuni').value,kasutatud:''});const h=pane(a);list();
+ const a=loe();a.unshift({nr,kujundus:$('kujundus').value,kellele:$('kellele').value.trim(),liik:$('liik').value,kuni:$('kuni').value,kasutatud:''});const h=pane(a);list();
  $('teade').textContent=h?'Kaart '+nr+' on valmis ja nimekirjas.':'Kaart '+nr+' on valmis, aga nimekirja salvestada ei saanud.';uusNr();$('kellele').value='';$('kellelt').value=''});
 function lae(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 algus();list();joonista();
-Promise.all([pilt('kaart.jpg'),pilt('../pildid/logo-kuldne.svg'),document.fonts.load('900 90px Archivo'),document.fonts.load('700 40px Archivo'),document.fonts.load('500 30px Archivo'),document.fonts.load('900 90px Montserrat','Ж'),document.fonts.load('700 40px Montserrat','Ж'),document.fonts.load('500 30px Montserrat','Ж')].map(p=>p.catch?p.catch(()=>null):p)).then(r=>{foto=r[0];logo=r[1];joonista()});
+Promise.all([pilt('foto-1.jpg'),pilt('foto-2.jpg'),pilt('karu.svg'),pilt('../pildid/logo-kuldne.svg'),document.fonts.load('900 90px Archivo'),document.fonts.load('700 40px Archivo'),document.fonts.load('500 30px Archivo'),document.fonts.load('900 90px Montserrat','Ж'),document.fonts.load('700 40px Montserrat','Ж'),document.fonts.load('500 30px Montserrat','Ж')].map(p=>p.catch?p.catch(()=>null):p)).then(r=>{fotod=[r[0],r[1]];karu=r[2];logo=r[3];joonista()});
 </script></body></html>
