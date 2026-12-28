@@ -249,9 +249,28 @@
   .lai.kaib::after{display:none;}
   .lai iframe{display:block;border:0;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;}
   .foto{width:100%;height:auto;border-radius:2px;margin:0 0 30px;}
-  .treening{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .treening img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;}
-  @media(min-width:760px){.treening{grid-template-columns:repeat(4,1fr);}}
+  .puuris{display:grid;grid-template-columns:1fr;gap:10px;}
+  .puuris img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px;}
+  @media(min-width:640px){.puuris{grid-template-columns:1fr 1fr;}}
+  .tsitaat{margin:0;position:relative;overflow:hidden;background:var(--dark);}
+  .tsitaat>img{width:100%;height:auto;}
+  .tsitaat .wrap{position:relative;margin-top:-56px;padding-bottom:52px;}
+  .tsitaat::before{content:"";position:absolute;inset:0;z-index:0;}
+  .tsitaat blockquote{margin:0;font-size:23px;line-height:1.42;font-style:italic;color:#F4F1EA;}
+  .tsitaat cite{display:block;margin-top:18px;font-family:"Archivo","Montserrat",sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--gold-bright);}
+  @media(max-width:759px){.tsitaat>img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);aspect-ratio:1;object-fit:cover;object-position:78% 0;}}
+  @media(min-width:760px){
+    .tsitaat>img{height:clamp(420px,46vw,680px);object-fit:cover;object-position:50% 22%;}
+    .tsitaat::before{z-index:1;background:linear-gradient(to right,rgba(6,6,6,.94) 0%,rgba(6,6,6,.86) 34%,rgba(6,6,6,0) 62%);}
+    .tsitaat .wrap{position:absolute;z-index:2;inset:0;margin:0 auto;padding-bottom:0;display:flex;align-items:center;}
+    .tsitaat blockquote{width:44%;font-size:clamp(20px,2.3vw,31px);}
+  }
+  .logod{display:grid;grid-template-columns:1fr;gap:12px;}
+  @media(min-width:700px){.logod{grid-template-columns:repeat(3,1fr);}}
+  .logod a{display:flex;align-items:center;justify-content:center;min-height:190px;padding:26px;background:#fff;border-radius:2px;transition:transform .15s ease;}
+  .logod a:hover{transform:translateY(-2px);}
+  .logod img{width:100%;max-width:240px;height:auto;}
+  .logod img.kilp{width:auto;height:132px;}
   .kaks{display:grid;grid-template-columns:1fr;gap:28px;}
   @media(min-width:760px){.kaks{grid-template-columns:1fr 1fr;}}
   .kaks article:only-child{grid-column:1/-1;}
@@ -295,7 +314,7 @@
       <span>Все победы <b>досрочно</b></span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Записаться на тренировку</a>
+      <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening-ru" target="_blank" rel="noopener">Записаться на тренировку</a>
       <a class="btn btn-ghost" href="#koostoo">Сотрудничество</a>
     </div>
     <div class="claw" aria-hidden="true">
@@ -310,7 +329,7 @@
 </header>
 
 <nav class="menu" aria-label="Меню"><div class="wrap">
-  <a href="#matsid">Бои</a><a href="#treening">Тренировки</a><a href="#fannile">Записаться</a><a href="#koostoo">Партнёрам</a><a href="#kontakt">Контакты</a>
+  <a href="#matsid">Бои</a><a href="#fotod">Фото</a><a href="#fannile">Записаться</a><a href="#koostoo">Партнёрам</a><a href="#kontakt">Контакты</a>
 </div></nav>
 
 <div class="nextfight">
@@ -380,10 +399,6 @@
       </div>
       <div>
         <img class="foto" src="../pildid/pilk.jpg" width="1080" height="1080" alt="Raigo Kutsar смотрит прямо в камеру" loading="lazy">
-        <blockquote class="pull">
-          ММА увлекает меня тем, что своей техникой я могу как будто программировать соперника и так добиваться успеха. Это больше чем спорт, это психологическая дуэль.
-          <cite>Raigo Kutsar</cite>
-        </blockquote>
       </div>
     </div>
   </div>
@@ -456,26 +471,37 @@
   </div>
 </section>
 
-<section id="treening" style="background:var(--surface);border-top:1px solid var(--line);">
+<section id="fotod" style="background:var(--surface);border-top:1px solid var(--line);">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">В зале</p><h2>Тренировки</h2></div>
-    <div class="treening">
-      <img src="../pildid/sparring.jpg" alt="Спарринг в стойке" loading="lazy">
-      <img src="../pildid/maas.jpg" alt="Спарринг в партере" loading="lazy">
-      <img src="../pildid/maadlus.jpg" alt="Тренировка по борьбе, захват ноги" loading="lazy">
-      <img src="../pildid/saalis.jpg" alt="Raigo Kutsar в перчатках в зале" loading="lazy">
+    <div class="sec-head"><p class="eyebrow">Evecon RAJU</p><h2>В клетке</h2></div>
+    <div class="puuris">
+      <img src="../pildid/puur-1.jpg" width="1400" height="852" alt="Raigo Kutsar попадает правой в Davit Kintsurashvili" loading="lazy">
+      <img src="../pildid/puur-2.jpg" width="1400" height="935" alt="Raigo Kutsar бьёт прямой, соперник Oskar Herczyk" loading="lazy">
+      <img src="../pildid/puur-3.jpg" width="1400" height="944" alt="Raigo Kutsar атакует, Davit Kintsurashvili отступает" loading="lazy">
+      <img src="../pildid/puur-4.jpg" width="1400" height="933" alt="Raigo Kutsar даёт интервью в клетке после победы" loading="lazy">
     </div>
+    <p class="note">Фото: Evecon RAJU, Karli Saul, Raul Mee</p>
   </div>
 </section>
+
+<figure class="tsitaat">
+  <img src="../pildid/tsitaat.jpg" width="1920" height="1214" alt="Raigo Kutsar перед выходом в клетку" loading="lazy">
+  <div class="wrap">
+    <blockquote>
+      ММА увлекает меня тем, что своей техникой я могу как будто программировать соперника и так добиваться успеха. Это больше чем спорт, это психологическая дуэль.
+      <cite>Raigo Kutsar</cite>
+    </blockquote>
+  </div>
+</figure>
 
 <section id="fannile">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Для всех</p><h2>Приходи на тренировку</h2></div>
     <div class="kaks">
-      <article><img src="../pildid/eratrenn.jpg" alt="Raigo Kutsar и партнёр по залу смеются после спарринга" loading="lazy" style="object-position:50% 20%">
+      <article><img src="../pildid/eratrenn.jpg" alt="Raigo Kutsar поднимает руку после победы и улыбается" loading="lazy">
         <div><h3>Персональная тренировка</h3><p>Тренировка подходит всем, даже полным новичкам. Прежде чем подтвердить время, я спрошу про твой опыт, цели и здоровье: хочу точно знать, что я подхожу тебе и твоим целям как тренер.</p>
-        <p class="koht">Punane 69, Таллинн<br>Длительность 1 час<br><small>Форма записи пока на эстонском.</small></p>
-        <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Выбрать время</a></div></article>
+        <p class="koht">Punane 69, Таллинн<br>Длительность 1 час</p>
+        <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening-ru" target="_blank" rel="noopener">Выбрать время</a></div></article>
     </div>
   </div>
 </section>
@@ -493,6 +519,17 @@
       <li><a href="https://www.youtube.com/watch?v=IDutjAVTdZw" target="_blank" rel="noopener"><span class="m-src">YouTube</span><span class="m-title">Raigo Kutsar vs Davit Kintsurashvili, полный бой (RAJU 18)</span></a></li>
       <li><a href="https://goodfight.ee/raigo-kutsar-onneks-on-meil-noudlik-treener/" target="_blank" rel="noopener"><span class="m-src">GoodFight</span><span class="m-title">Райго Кутсар: к счастью, у нас требовательный тренер (на эстонском)</span></a></li>
     </ul>
+  </div>
+</section>
+
+<section id="partnerid">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Вместе со мной</p><h2>Партнёры</h2></div>
+    <div class="logod">
+      <a href="https://augustsabbe.com" target="_blank" rel="noopener"><img src="../pildid/partner-august-sabbe.svg" width="2938" height="242" alt="August Sabbe" loading="lazy"></a>
+      <a href="https://heworitz.eu" target="_blank" rel="noopener"><img class="kilp" src="../pildid/partner-heworitz.png" width="168" height="216" alt="Heworitz Technics" loading="lazy"></a>
+      <a href="https://karugrupp.ee" target="_blank" rel="noopener"><img class="kilp" src="../pildid/partner-rgk.svg" alt="RGK Karu Grupp" loading="lazy"></a>
+    </div>
   </div>
 </section>
 
