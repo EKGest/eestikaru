@@ -9,7 +9,7 @@
 <meta property="og:title" content="Raigo Kutsar ehk Eesti Karu"><meta property="og:description" content="Profivabavõitleja. Matšid, eratreening ja koostöö.">
 <meta property="og:image" content="https://eestikaru.ee/pildid/lai.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://eestikaru.ee/#leht","url":"https://eestikaru.ee/","name":"Eesti Karu","alternateName":"Raigo Kutsar","inLanguage":"et"},{"@type":"ProfilePage","@id":"https://eestikaru.ee/#profiil","url":"https://eestikaru.ee/","inLanguage":"et","isPartOf":{"@id":"https://eestikaru.ee/#leht"},"mainEntity":{"@type":"Person","@id":"https://eestikaru.ee/#raigo","name":"Raigo Kutsar","alternateName":["Eesti Karu","The Estonian Bear"],"jobTitle":"Professionaalne MMA võitleja","description":"Eesti profivabavõitleja, kehakaal 77 kg.","url":"https://eestikaru.ee/","image":"https://eestikaru.ee/pildid/portree.jpg","nationality":{"@type":"Country","name":"Eesti"},"sameAs":["https://www.instagram.com/raigokutsar/","https://www.facebook.com/raigokutsar/","https://www.sherdog.com/fighter/Raigo-Kutsar-399867"]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://eestikaru.ee/#leht","url":"https://eestikaru.ee/","name":"Eesti Karu","alternateName":"Raigo Kutsar","inLanguage":"et"},{"@type":"ProfilePage","@id":"https://eestikaru.ee/#profiil","url":"https://eestikaru.ee/","inLanguage":"et","isPartOf":{"@id":"https://eestikaru.ee/#leht"},"mainEntity":{"@type":"Person","@id":"https://eestikaru.ee/#raigo","name":"Raigo Kutsar","alternateName":["Eesti Karu","The Estonian Bear"],"jobTitle":"Professionaalne MMA võitleja","description":"Eesti profivabavõitleja, kehakaal 77 kg.","url":"https://eestikaru.ee/","image":"https://eestikaru.ee/pildid/portree.jpg","nationality":{"@type":"Country","name":"Eesti"},"sameAs":["https://www.instagram.com/raigokutsar/","https://www.facebook.com/raigokutsar/","https://www.tiktok.com/@raigokutsar","https://www.sherdog.com/fighter/Raigo-Kutsar-399867"]}}]}</script>
 <meta name="theme-color" content="#060606">
 <meta name="description" content="Raigo Kutsari ehk Eesti Karu ametlik leht. Profivabavõitleja, 77 kg, rekord 3-2. Järgmine matš on plaanis 10. aprillil 2027. Matšide tulemused, publiku numbrid, koostöö võimalused ja kontakt.">
 <title>Raigo Kutsar ehk Eesti Karu, MMA võitleja</title>
@@ -231,6 +231,16 @@
   .lai{margin:0;position:relative;background:var(--dark);}
   .lai img{width:100%;height:clamp(230px,56vw,620px);object-fit:cover;}
   .lai::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,6,.35),transparent 30%,transparent 62%,rgba(6,6,6,.75));}
+  .mangi{display:block;color:var(--on-dark);text-decoration:none;}
+  .mangi-silt{position:absolute;z-index:1;left:50%;bottom:clamp(18px,4vw,44px);transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100% - 32px);padding:10px 24px 10px 10px;border-radius:44px;background:rgba(6,6,6,.78);font-family:"Archivo",sans-serif;}
+  .mangi-silt b{display:block;font-size:clamp(17px,2.2vw,22px);font-weight:800;line-height:1.2;}
+  .mangi-silt small{display:block;font-size:13px;margin-top:4px;}
+  .kolmnurk{flex:none;width:60px;height:60px;border-radius:50%;background:#f0c94a;position:relative;transition:transform .2s ease;}
+  .kolmnurk::after{content:"";position:absolute;left:23px;top:18px;border-left:19px solid #0a0a0a;border-top:12px solid transparent;border-bottom:12px solid transparent;}
+  .mangi:hover .kolmnurk{transform:scale(1.08);}
+  .mangi:focus-visible{outline:3px solid #f0c94a;outline-offset:-3px;}
+  .lai.kaib::after{display:none;}
+  .lai iframe{display:block;border:0;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;}
   .foto{width:100%;border-radius:2px;margin:0 0 30px;}
   .treening{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
   .treening img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;}
@@ -243,6 +253,7 @@
   .kaks article>img{width:100%;aspect-ratio:1;object-fit:cover;}
   .kaks article>div{padding:24px 22px 28px;}
   .kaks h3{margin:0 0 8px;font-size:24px;font-weight:800;}
+  .kaks article p.koht{color:var(--on-dark);font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;line-height:1.5;}
   .kaks p{margin:0 0 22px;color:var(--muted);font-size:17px;}
   @media(max-width:899px){.hero-photo{margin:0 -24px;}}
   @media(min-width:900px){
@@ -275,8 +286,8 @@
       <span>Kõik võidud <b>nokaudiga</b></span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#koostoo">Koostööpakkumine</a>
-      <a class="btn btn-ghost" href="#matsid">Vaata rekordit</a>
+      <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Broneeri eratrenn</a>
+      <a class="btn btn-ghost" href="#koostoo">Koostööpakkumine</a>
     </div>
     <div class="claw" aria-hidden="true">
       <span style="height:15px"></span><span style="height:23px"></span><span style="height:28px"></span><span style="height:21px"></span><span style="height:12px"></span>
@@ -317,29 +328,34 @@
       </div>
       <div class="stat">
         <div class="num">3<em>/3</em></div>
-        <p class="cap">Kõik kolm profivõitu on tulnud nokaudi või tehnilise nokaudiga.</p>
+        <p class="cap">Kõik kolm profivõitu olen saanud nokaudi või tehnilise nokaudiga.</p>
       </div>
       <div class="stat">
         <div class="num">0</div>
-        <p class="cap">Mitte ühtegi igavat matši. Ükski matš pole jõudnud kohtunike otsuseni.</p>
+        <p class="cap">Mitte ühtegi igavat matši. Ükski minu matš pole jõudnud kohtunike otsuseni.</p>
       </div>
       <div class="stat">
         <div class="num word">Raju</div>
-        <p class="cap">Evecon RAJU eksklusiivlepinguga võitleja.</p>
+        <p class="cap">Mul on Evecon RAJU eksklusiivleping.</p>
       </div>
       <div class="stat">
         <div class="num">2021</div>
-        <p class="cap">Maailmakarikavõistluste pronks Prahas, amatöörina Eesti koondise eest.</p>
+        <p class="cap">Tõin Prahast maailmakarikavõistluste pronksi, amatöörina Eesti koondise eest.</p>
       </div>
       <div class="stat">
         <div class="num">5</div>
-        <p class="cap">Profimatši, neist neli Evecon RAJU puuris.</p>
+        <p class="cap">Profimatši olen pidanud, neist neli Evecon RAJU puuris.</p>
       </div>
     </div>
   </div>
 </section>
 
-<figure class="lai"><img src="pildid/lai.jpg" alt="Raigo Kutsar tähistab võitu puuris" style="object-position:50% 30%"></figure>
+<figure class="lai" id="video">
+  <a class="mangi" href="https://www.youtube.com/watch?v=IDutjAVTdZw" target="_blank" rel="noopener">
+    <img src="pildid/lai.jpg" alt="Raigo Kutsar tähistab võitu Davit Kintsurashvili üle" style="object-position:50% 30%">
+    <span class="mangi-silt"><span class="kolmnurk" aria-hidden="true"></span><span><b>Vaata täismatši</b><small>Võit Davit Kintsurashvili üle, RAJU 18</small></span></span>
+  </a>
+</figure>
 
 <section id="lugu" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
@@ -349,9 +365,9 @@
     </div>
     <div class="story">
       <div>
-        <p>Raigo Kutsar võitleb Baltimaade suurimas vabavõitlusliigas Evecon RAJU. Hüüdnimi Eesti Karu tuli tema stiili järgi: peatamatu, agressiivne ja toores jõud.</p>
-        <p>Amatöörina tuli ta maailmakarikavõistlustelt pronksiga ja võitis Balti meistritiitli. Profina on ta löönud kirja RAJU viimaste aastate kiireima nokaudi, 17 sekundit, ning saanud liigalt eksklusiivlepingu, mille omanikud on ka Maikel Astur, Madis Mäeste, Kristjan Tõniste ja teised.</p>
-        <p>Kaks kaotust on tulnud kogenud poolakate vastu ja mõlemad enne kohtunikke, sama muster nagu võitude puhul. See ütleb tema kohta rohkem kui rekord ise: siin ei mängita punktidele.</p>
+        <p>Olen Raigo Kutsar ja võitlen Baltimaade suurimas vabavõitlusliigas Evecon RAJU. Hüüdnimi Eesti Karu tuli minu stiili järgi: peatamatu, agressiivne ja toores jõud.</p>
+        <p>Amatöörina tulin maailmakarikavõistlustelt pronksiga ja võitsin Balti meistritiitli. Profina lõin RAJU viimaste aastate kiireima nokaudi, 17 sekundit, ja sain liigalt eksklusiivlepingu. Sama leping on ka sellistel meestel nagu Maikel Astur, Madis Mäeste ja Kristjan Tõniste.</p>
+        <p>Mõlemad kaotused on tulnud kogenud poolakate vastu ja mõlemad enne kohtunikke, nagu ka võidud. See ütleb minu kohta rohkem kui rekord ise: ma ei mängi punktidele.</p>
       </div>
       <div>
         <img class="foto" src="pildid/portree.jpg" alt="Raigo Kutsar poksikinnastega, portree" loading="lazy">
@@ -369,7 +385,7 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Profikarjäär</p>
-      <h2>Matšid</h2>
+      <h2>Minu matšid</h2>
     </div>
     <div class="record">
       <div class="bout">
@@ -426,8 +442,8 @@
 
 
     <div class="honours">
-      <div class="honour"><h3>MK-võistluste pronks</h3><p>Amatöörina maailmakarikavõistluste pronksmedal.</p></div>
-      <div class="honour"><h3>Balti meister</h3><p>Balti meistritiitel amatöörklassis.</p></div>
+      <div class="honour"><h3>MK-võistluste pronks</h3><p>Võitsin amatöörina maailmakarikavõistlustel pronksmedali.</p></div>
+      <div class="honour"><h3>Balti meister</h3><p>Võitsin Balti meistritiitli amatöörklassis.</p></div>
     </div>
   </div>
 </section>
@@ -450,34 +466,13 @@
     <div class="kaks">
       <article><img src="pildid/eratrenn.jpg" alt="Raigo Kutsar ja trennikaaslane naeravad pärast sparringut" loading="lazy" style="object-position:50% 20%">
         <div><h3>Eratreening</h3><p>Trenn on kõigile, ka täiesti algajale. Enne kinnitamist küsin sinu kogemuse, eesmärgi ja tervise kohta, sest tahan olla kindel, et olen sinu ja sinu eesmärkide jaoks õige treener.</p>
+        <p class="koht">Punane 69, Tallinn<br>Kestus 1 tund</p>
         <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Vali aeg</a></div></article>
     </div>
   </div>
 </section>
 
-<section id="partnerid" style="background:var(--surface);border-top:1px solid var(--line);">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Võistlusvarustus</p>
-      <h2>Võistluskomplekt</h2>
-    </div>
-    <div class="kit">
-      <div class="kit-img">
-        <img src="pildid/komplekt.jpg" alt="Raigo Kutsar tulemas matšile oma võistlussärgi ja pükstega" loading="lazy">
-      </div>
-      <div>
-        <p style="margin:0 0 20px;max-width:52ch;">Võistlussärk ja püksid kannavad karu karva. Kevadise matši komplekt on veel tegemata. Pildil on varasema hooaja komplekt.</p>
-        <div class="partners">
-          <div>Särk<small>Rind, selg, varrukad</small></div>
-          <div>Püksid<small>Külg ja tagakülg</small></div>
-        </div>
-        <p class="note">Logo võistlusriietel kooskõlastan enne korraldajaga.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="meedia">
+<section id="meedia" style="background:var(--surface);border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Meedias</p>
@@ -490,22 +485,6 @@
       <li><a href="https://www.youtube.com/watch?v=IDutjAVTdZw" target="_blank" rel="noopener"><span class="m-src">YouTube</span><span class="m-title">Raigo Kutsar vs Davit Kintsurashvili, täismatš (RAJU 18)</span></a></li>
       <li><a href="https://goodfight.ee/raigo-kutsar-onneks-on-meil-noudlik-treener/" target="_blank" rel="noopener"><span class="m-src">GoodFight</span><span class="m-title">Raigo Kutsar: õnneks on meil nõudlik treener</span></a></li>
     </ul>
-  </div>
-</section>
-
-<section id="vaartused" style="background:var(--surface);border-top:1px solid var(--line);">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Mille eest ma seisan</p>
-      <h2>Väärtused</h2>
-    </div>
-    <p class="values-lead">Siht, distsipliin, raske töö ja pere väärtused viivad sihile.</p>
-    <div class="values">
-      <div><h3>Siht</h3><p>Iga trenn ja iga matš on samm selle poole, mis on ette võetud.</p></div>
-      <div><h3>Distsipliin</h3><p>Tulemus tuleb kordustest, mitte tujust.</p></div>
-      <div><h3>Raske töö</h3><p>Midagi ei tule kingitusena.</p></div>
-      <div><h3>Pere</h3><p>Kõige selle taga on pere, kes hoiab suunda paigas.</p></div>
-    </div>
   </div>
 </section>
 
@@ -548,6 +527,10 @@
         <a href="https://www.instagram.com/raigokutsar/" target="_blank" rel="noopener">@raigokutsar</a>
       </div>
       <div>
+        <p class="eyebrow">TikTok</p>
+        <a href="https://www.tiktok.com/@raigokutsar" target="_blank" rel="noopener">@raigokutsar</a>
+      </div>
+      <div>
         <p class="eyebrow">Facebook</p>
         <a href="https://www.facebook.com/raigokutsar/" target="_blank" rel="noopener">Raigo Kutsar</a>
       </div>
@@ -563,6 +546,19 @@
 </footer>
 
 <script>
+  // Matšivideo laeb YouTube'ist alles siis, kui seda vajutatakse.
+  document.querySelector(".mangi").addEventListener("click", function(e){
+    e.preventDefault();
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/IDutjAVTdZw?autoplay=1&rel=0";
+    f.title = "Raigo Kutsar vs Davit Kintsurashvili, täismatš";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    this.parentNode.classList.add("kaib");
+    this.replaceWith(f);
+    f.focus();
+  });
   (function(){
     // Matšide nimekiri. Uue matši lisamiseks pane siia uus rida.
     // result: jäta tühjaks kuni tulemus selgub.
