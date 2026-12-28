@@ -245,6 +245,13 @@
   .kaks h3{margin:0 0 8px;font-size:24px;font-weight:800;}
   .kaks p{margin:0 0 22px;color:var(--muted);font-size:17px;}
   @media(max-width:899px){.hero-photo{margin:0 -24px;}}
+  @media(min-width:900px){
+    .hero-photo{position:absolute;margin:0;right:calc(50% - 50vw);top:50%;transform:translateY(-50%);width:min(64vw,1180px);z-index:-1;
+      -webkit-mask-image:linear-gradient(to right,transparent 4%,#000 42%);mask-image:linear-gradient(to right,transparent 4%,#000 42%);}
+    .hero-photo img{border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 80%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 80%,transparent);}
+    .hero-photo::after{display:none;}
+    .hero .wrap{z-index:1;}
+  }
 
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{animation:none !important;transition:none !important;}}
 </style>
@@ -276,7 +283,7 @@
     </div>
     </div>
     <figure class="hero-photo">
-      <img src="pildid/jalalook.jpg" alt="Raigo Kutsar löömas trennis kõrget jalalööki">
+      <img src="pildid/matsilook.jpg" width="1290" height="924" alt="Raigo Kutsar löömas matšis sirget">
     </figure>
     </div>
   </div>
@@ -332,7 +339,7 @@
   </div>
 </section>
 
-<figure class="lai"><img src="pildid/lai.jpg" alt="Raigo Kutsar varjupoksis" style="object-position:50% 25%"></figure>
+<figure class="lai"><img src="pildid/lai.jpg" alt="Raigo Kutsar tähistab võitu puuris" style="object-position:50% 30%"></figure>
 
 <section id="lugu" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
@@ -347,7 +354,7 @@
         <p>Kaks kaotust on tulnud kogenud poolakate vastu ja mõlemad enne kohtunikke, sama muster nagu võitude puhul. See ütleb tema kohta rohkem kui rekord ise: siin ei mängita punktidele.</p>
       </div>
       <div>
-        <img class="foto" src="pildid/portree.jpg" alt="Raigo Kutsari portree" loading="lazy">
+        <img class="foto" src="pildid/portree.jpg" alt="Raigo Kutsar poksikinnastega, portree" loading="lazy">
         <blockquote class="pull">
           MMA võlub mind sellepärast, et ma saan oma tehnikatega vastast justkui programmeerida, et saavutada edu. See ei ole ainult sport, see on psühholoogiline duell.
           <cite>Raigo Kutsar</cite>
@@ -427,12 +434,12 @@
 
 <section id="treening" style="background:var(--surface);border-top:1px solid var(--line);">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Detsember 2026</p><h2>Treening</h2></div>
+    <div class="sec-head"><p class="eyebrow">Saalis</p><h2>Treening</h2></div>
     <div class="treening">
-      <img style="object-position:50% 0" src="pildid/eesti.jpg" alt="Kotitöö Eesti koondise särgis" loading="lazy">
-      <img src="pildid/kott.jpg" alt="Kotitöö" loading="lazy">
-      <img src="pildid/kykk.jpg" alt="Kükk kangiga" loading="lazy">
-      <img src="pildid/surumine.jpg" alt="Rinnalt surumine" loading="lazy">
+      <img src="pildid/sparring.jpg" alt="Sparring püsti" loading="lazy">
+      <img src="pildid/maas.jpg" alt="Sparring maas" loading="lazy">
+      <img src="pildid/maadlus.jpg" alt="Maadlustrenn, vastase jalg haardes" loading="lazy">
+      <img src="pildid/saalis.jpg" alt="Raigo Kutsar poksikinnastega trennisaalis" loading="lazy">
     </div>
   </div>
 </section>
@@ -441,7 +448,7 @@
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Harrastajale</p><h2>Tule trenni</h2></div>
     <div class="kaks">
-      <article><img src="pildid/eratrenn.jpg" alt="Raigo Kutsar poksikinnastega trennisaalis" loading="lazy" style="object-position:50% 15%">
+      <article><img src="pildid/eratrenn.jpg" alt="Raigo Kutsar ja trennikaaslane naeravad pärast sparringut" loading="lazy" style="object-position:50% 20%">
         <div><h3>Eratreening</h3><p>Trenn on kõigile, ka täiesti algajale. Enne kinnitamist küsin sinu kogemuse, eesmärgi ja tervise kohta, sest tahan olla kindel, et olen sinu ja sinu eesmärkide jaoks õige treener.</p>
         <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening" target="_blank" rel="noopener">Vali aeg</a></div></article>
     </div>
@@ -456,10 +463,10 @@
     </div>
     <div class="kit">
       <div class="kit-img">
-        <img src="pildid/sark-seljalt.jpg" alt="Raigo Kutsari särk seljalt, varasema hooaja logodega" loading="lazy">
+        <img src="pildid/komplekt.jpg" alt="Raigo Kutsar tulemas matšile oma võistlussärgi ja pükstega" loading="lazy">
       </div>
       <div>
-        <p style="margin:0 0 20px;max-width:52ch;">Võistlussärk ja püksid kannavad karu karva. Kevadise matši komplekt on veel tegemata. Pildil on varasema hooaja särk.</p>
+        <p style="margin:0 0 20px;max-width:52ch;">Võistlussärk ja püksid kannavad karu karva. Kevadise matši komplekt on veel tegemata. Pildil on varasema hooaja komplekt.</p>
         <div class="partners">
           <div>Särk<small>Rind, selg, varrukad</small></div>
           <div>Püksid<small>Külg ja tagakülg</small></div>
