@@ -265,12 +265,12 @@
     .tsitaat .wrap{position:absolute;z-index:2;inset:0;margin:0 auto;padding-bottom:0;display:flex;align-items:center;}
     .tsitaat blockquote{width:44%;font-size:clamp(20px,2.3vw,31px);}
   }
-  .logod{display:grid;grid-template-columns:1fr;gap:12px;}
-  @media(min-width:700px){.logod{grid-template-columns:repeat(3,1fr);}}
-  .logod a{display:flex;align-items:center;justify-content:center;min-height:190px;padding:26px;background:#fff;border-radius:2px;transition:transform .15s ease;}
-  .logod a:hover{transform:translateY(-2px);}
-  .logod img{width:100%;max-width:240px;height:auto;}
-  .logod img.kilp{width:auto;height:132px;}
+  .logod{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px 56px;}
+  .logod a{display:flex;align-items:center;opacity:.92;transition:opacity .15s ease;}
+  .logod a:hover{opacity:1;}
+  .logod img{width:230px;height:auto;}
+  .logod img.kilp{width:auto;height:92px;}
+  @media(min-width:900px){.logod{flex-wrap:nowrap;justify-content:space-between;}.logod img{width:330px;}.logod img.kilp{height:120px;}}
   .kaks{display:grid;grid-template-columns:1fr;gap:28px;}
   @media(min-width:760px){.kaks{grid-template-columns:1fr 1fr;}}
   .kaks article:only-child{grid-column:1/-1;}
@@ -525,9 +525,9 @@
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Minuga koos</p><h2>Koostööpartnerid</h2></div>
     <div class="logod">
-      <a href="https://augustsabbe.com" target="_blank" rel="noopener"><img src="pildid/partner-august-sabbe.svg" width="2938" height="242" alt="August Sabbe" loading="lazy"></a>
+      <a href="https://augustsabbe.com" target="_blank" rel="noopener"><img src="pildid/partner-august-sabbe-valge.svg" width="2938" height="242" alt="August Sabbe" loading="lazy"></a>
       <a href="https://heworitz.eu" target="_blank" rel="noopener"><img class="kilp" src="pildid/partner-heworitz.png" width="168" height="216" alt="Heworitz Technics" loading="lazy"></a>
-      <a href="https://karugrupp.ee" target="_blank" rel="noopener"><img class="kilp" src="pildid/partner-rgk.svg" alt="RGK Karu Grupp" loading="lazy"></a>
+      <a href="https://karugrupp.ee" target="_blank" rel="noopener"><img class="kilp" src="pildid/partner-rgk-valge.svg" alt="RGK Karu Grupp" loading="lazy"></a>
     </div>
   </div>
 </section>
