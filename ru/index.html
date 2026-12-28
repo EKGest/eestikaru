@@ -292,6 +292,8 @@
   .kingi .btn-muu{margin-left:0;}
   .kingi p.vali{margin:0 0 10px;color:var(--on-dark);font-family:"Archivo","Montserrat",sans-serif;font-weight:700;font-size:15px;}
   .kingi img{display:block;width:100%;height:auto;border:1px solid var(--line);}
+  .mitu{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--on-dark);font-family:"Archivo","Montserrat",sans-serif;font-weight:700;font-size:15px;}
+  .mitu select{font:inherit;min-width:84px;min-height:44px;padding:8px 12px;color:var(--on-dark);background:#171511;border:1px solid var(--gold-bright);border-radius:2px;}
   .kk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px;}
   .kk label{position:relative;cursor:pointer;}
   .kk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
@@ -533,7 +535,8 @@
           <label><input type="radio" name="kujundus" value="2"><img src="../pildid/kinkekaart-2-ru.jpg" width="960" height="540" alt="Дизайн 2, арена" loading="lazy"></label>
           <label><input type="radio" name="kujundus" value="3"><img src="../pildid/kinkekaart-3-ru.jpg" width="960" height="540" alt="Дизайн 3, медведь" loading="lazy"></label>
         </div>
-        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA&amp;body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%A0%D0%B0%D0%B9%D0%B3%D0%BE%21%0D%0A%0D%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D1%83.%0D%0A%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%3A%201%0D%0A%D0%9A%D0%BE%D0%BC%D1%83%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%9E%D1%82%20%D0%BA%D0%BE%D0%B3%D0%BE%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%94%D0%BB%D1%8F%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85%3A%20%0D%0A">Подарить тренировку</a></div></div></article>
+        <label class="mitu">Сколько тренировок <select id="kk-arv"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA&amp;body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%A0%D0%B0%D0%B9%D0%B3%D0%BE%21%0D%0A%0D%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D1%83.%0D%0A%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%3A%201%0D%0A%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D0%BA%3A%201%0D%0A%D0%9A%D0%BE%D0%BC%D1%83%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%9E%D1%82%20%D0%BA%D0%BE%D0%B3%D0%BE%20%28%D0%B8%D0%BC%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%83%29%3A%20%0D%0A%D0%94%D0%BB%D1%8F%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85%3A%20%0D%0A">Подарить тренировку</a></div></div></article>
     </div>
   </div>
 </section>
@@ -631,10 +634,11 @@
 </footer>
 
 <script>
-  document.querySelector(".kk").addEventListener("change", function(e){
-    document.getElementById("kk-suur").src = e.target.nextElementSibling.src;
-    var a = document.getElementById("kingi");
-    a.href = a.href.replace(/(%3A%20)[123](%0D)/, "$1" + e.target.value + "$2");
+  document.querySelector(".kingi").addEventListener("change", function(){
+    var k = document.querySelector(".kk input:checked"), a = document.getElementById("kingi"), i = 0;
+    var v = [k.value, document.getElementById("kk-arv").value];
+    document.getElementById("kk-suur").src = k.nextElementSibling.src;
+    a.href = a.href.replace(/%3A%20[0-9]+%0D/g, function(){ return "%3A%20" + v[i++] + "%0D"; });
   });
   document.querySelector(".mangi").addEventListener("click", function(e){
     e.preventDefault();

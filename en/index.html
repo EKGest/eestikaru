@@ -292,6 +292,8 @@
   .kingi .btn-muu{margin-left:0;}
   .kingi p.vali{margin:0 0 10px;color:var(--on-dark);font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;}
   .kingi img{display:block;width:100%;height:auto;border:1px solid var(--line);}
+  .mitu{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--on-dark);font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;}
+  .mitu select{font:inherit;min-width:84px;min-height:44px;padding:8px 12px;color:var(--on-dark);background:#171511;border:1px solid var(--gold-bright);border-radius:2px;}
   .kk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px;}
   .kk label{position:relative;cursor:pointer;}
   .kk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
@@ -532,7 +534,8 @@
           <label><input type="radio" name="kujundus" value="2"><img src="../pildid/kinkekaart-2-en.jpg" width="960" height="540" alt="Design 2, arena" loading="lazy"></label>
           <label><input type="radio" name="kujundus" value="3"><img src="../pildid/kinkekaart-3-en.jpg" width="960" height="540" alt="Design 3, bear" loading="lazy"></label>
         </div>
-        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Gift%20a%20training%20session&amp;body=Hi%20Raigo%2C%0D%0A%0D%0AI%20would%20like%20to%20gift%20a%20private%20training%20session.%0D%0ACard%20design%3A%201%0D%0ATo%20%28name%20on%20the%20card%29%3A%20%0D%0AFrom%20%28name%20on%20the%20card%29%3A%20%0D%0AFor%20one%20or%20for%20two%3A%20%0D%0A">Gift a session</a></div></div></article>
+        <label class="mitu">How many sessions <select id="kk-arv"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Gift%20a%20training%20session&amp;body=Hi%20Raigo%2C%0D%0A%0D%0AI%20would%20like%20to%20gift%20a%20private%20training%20session.%0D%0ACard%20design%3A%201%0D%0ANumber%20of%20sessions%3A%201%0D%0ATo%20%28name%20on%20the%20card%29%3A%20%0D%0AFrom%20%28name%20on%20the%20card%29%3A%20%0D%0AFor%20one%20or%20for%20two%3A%20%0D%0A">Gift a session</a></div></div></article>
     </div>
   </div>
 </section>
@@ -630,10 +633,11 @@
 </footer>
 
 <script>
-  document.querySelector(".kk").addEventListener("change", function(e){
-    document.getElementById("kk-suur").src = e.target.nextElementSibling.src;
-    var a = document.getElementById("kingi");
-    a.href = a.href.replace(/(%3A%20)[123](%0D)/, "$1" + e.target.value + "$2");
+  document.querySelector(".kingi").addEventListener("change", function(){
+    var k = document.querySelector(".kk input:checked"), a = document.getElementById("kingi"), i = 0;
+    var v = [k.value, document.getElementById("kk-arv").value];
+    document.getElementById("kk-suur").src = k.nextElementSibling.src;
+    a.href = a.href.replace(/%3A%20[0-9]+%0D/g, function(){ return "%3A%20" + v[i++] + "%0D"; });
   });
   document.querySelector(".mangi").addEventListener("click", function(e){
     e.preventDefault();
