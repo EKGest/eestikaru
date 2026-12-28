@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://eestikaru.ee/">
+<link rel="alternate" hreflang="et" href="https://eestikaru.ee/"><link rel="alternate" hreflang="ru" href="https://eestikaru.ee/ru/"><link rel="alternate" hreflang="en" href="https://eestikaru.ee/en/"><link rel="alternate" hreflang="x-default" href="https://eestikaru.ee/">
 <link rel="icon" href="pildid/ikoon-192.png"><link rel="apple-touch-icon" href="pildid/ikoon-192.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eestikaru.ee/"><meta property="og:locale" content="et_EE">
 <meta property="og:title" content="Raigo Kutsar ehk Eesti Karu"><meta property="og:description" content="Profivabavõitleja. Matšid, eratreening ja koostöö.">
@@ -231,6 +232,11 @@
   .lai{margin:0;position:relative;background:var(--dark);}
   .lai img{width:100%;height:clamp(230px,56vw,620px);object-fit:cover;}
   .lai::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,6,.35),transparent 30%,transparent 62%,rgba(6,6,6,.75));}
+  .keel{position:absolute;z-index:3;top:0;left:0;right:0;}
+  .keel .wrap{display:flex;justify-content:flex-end;gap:4px;}
+  .keel a{font-family:"Archivo",sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--on-dark-muted);padding:10px;}
+  .keel a:last-child{margin-right:-10px;}
+  .keel a:hover,.keel a[aria-current]{color:var(--gold-bright);}
   .mangi{display:block;color:var(--on-dark);text-decoration:none;}
   .mangi-silt{position:absolute;z-index:1;left:50%;bottom:clamp(18px,4vw,44px);transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100% - 32px);padding:10px 24px 10px 10px;border-radius:44px;background:rgba(6,6,6,.78);font-family:"Archivo",sans-serif;}
   .mangi-silt b{display:block;font-size:clamp(17px,2.2vw,22px);font-weight:800;line-height:1.2;}
@@ -270,6 +276,7 @@
 <body>
 
 <header class="hero">
+  <nav class="keel" aria-label="Keel"><div class="wrap"><a href="./" hreflang="et" aria-current="true">EST</a><a href="ru/" hreflang="ru">РУС</a><a href="en/" hreflang="en">ENG</a></div></nav>
   <div class="wrap">
     <div class="hero-grid">
     <div>
