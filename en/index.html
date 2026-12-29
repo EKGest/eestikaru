@@ -323,6 +323,35 @@
   }
 
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{animation:none !important;transition:none !important;}}
+
+  /* ---------- KARU TAUSTAL ---------- */
+  .karud{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+  .karud img{position:absolute;top:0;left:0;height:auto;max-width:none;opacity:.085;will-change:transform;}
+  .labi{background:rgba(20,18,14,.6) !important;}
+  .partner-sec{background:rgba(6,6,6,.45);}
+  /* ---------- TELEFONIS LÜHEM ---------- */
+  .kingi summary{font-family:"Archivo",sans-serif;font-size:19px;font-weight:800;margin:0 0 8px;list-style:none;}
+  .kingi summary::-webkit-details-marker{display:none;}
+  @media(min-width:621px){.kingi summary{pointer-events:none;}}
+  @media(max-width:620px){
+    section{padding:44px 0;}
+    .sec-head{margin-bottom:24px;}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .stat{padding:20px 16px;}
+    .stat .num{font-size:36px;} .stat .num.word{font-size:29px;}
+    .bout{padding:14px 0;gap:4px 16px;align-items:start;}
+    .bout .how{margin-top:2px;} .bout .how small{display:inline;margin-left:8px;}
+    .honours{gap:10px;margin-top:24px;} .honour{padding:14px 16px;} .honour h3{margin-bottom:2px;}
+    .puuris{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px;scroll-padding:0 24px;scrollbar-width:none;}
+    .puuris img{flex:0 0 84%;scroll-snap-align:start;}
+    .offer div{padding:16px;} .offer h3{margin-bottom:3px;} .reach{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .reach h3{font-size:25px;} .reach div:first-child{grid-column:1/-1;}
+    .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;} .contact-grid div:first-child{grid-column:1/-1;}
+    .kingi{padding:0;margin-top:22px;}
+    .kingi summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;margin:0;cursor:pointer;}
+    .kingi summary::after{content:"+";font-size:26px;font-weight:500;color:var(--gold-bright);}
+    .kingi[open] summary::after{content:"−";}
+  }
 </style>
 </head>
 <body>
@@ -364,6 +393,7 @@
   <a href="#matsid">Fights</a><a href="#fotod">Photos</a><a href="eratreening/">Book</a><a href="#koostoo">Partnership</a><a href="#kontakt">Contact</a>
 </div></nav>
 
+<div class="karud" aria-hidden="true"></div>
 <main>
 <div class="nextfight">
   <div class="wrap nf-grid">
@@ -418,7 +448,7 @@
   </a>
 </figure>
 
-<section id="lugu" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+<section id="lugu" class="labi" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Who is Eesti Karu, the Estonian Bear</p>
@@ -508,7 +538,7 @@
   </div>
 </section>
 
-<section id="fotod" style="background:var(--surface);border-top:1px solid var(--line);">
+<section id="fotod" class="labi" style="background:var(--surface);border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Evecon RAJU</p><h2>In the cage</h2></div>
     <div class="puuris">
@@ -544,7 +574,7 @@
         <a class="btn btn-muu" href="https://wa.me/3725066119" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
         <p class="rohkem"><a href="eratreening/">How it works and what to bring</a></p>
         <p class="vihje">If none of the open times suit you, suggest one that does. I will check my calendar and reply by email.</p>
-        <div class="kingi" id="kinkekaart"><h4>Gift card</h4><p>Gift a session to a friend or family member. Send me a message and I will reply with how to get the gift card. The card is valid for 12 months.</p>
+        <details class="kingi" id="kinkekaart" open><summary>Gift card</summary><p>Gift a session to a friend or family member. Send me a message and I will reply with how to get the gift card. The card is valid for 12 months.</p>
         <p class="vali">Choose a design</p>
         <img id="kk-suur" src="../pildid/kinkekaart-1-en.jpg" width="960" height="540" alt="Preview of the chosen gift card" loading="lazy">
         <div class="kk" role="radiogroup" aria-label="Card design">
@@ -554,12 +584,12 @@
         </div>
         <label class="mitu">For how many people <select id="kk-inim"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
         <label class="mitu">How many sessions <select id="kk-arv"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Gift%20a%20training%20session&amp;body=Hi%20Raigo%2C%0D%0A%0D%0AI%20would%20like%20to%20gift%20a%20private%20training%20session.%0D%0ACard%20design%3A%201%0D%0ANumber%20of%20sessions%3A%201%0D%0ANumber%20of%20people%3A%201%0D%0ATo%20%28name%20on%20the%20card%29%3A%20%0D%0AFrom%20%28name%20on%20the%20card%29%3A%20%0D%0A">Gift a session</a></div></div></article>
+        <a class="btn btn-muu" id="kingi" href="mailto:kutsarraigo@gmail.com?subject=Gift%20a%20training%20session&amp;body=Hi%20Raigo%2C%0D%0A%0D%0AI%20would%20like%20to%20gift%20a%20private%20training%20session.%0D%0ACard%20design%3A%201%0D%0ANumber%20of%20sessions%3A%201%0D%0ANumber%20of%20people%3A%201%0D%0ATo%20%28name%20on%20the%20card%29%3A%20%0D%0AFrom%20%28name%20on%20the%20card%29%3A%20%0D%0A">Gift a session</a></details></div></article>
     </div>
   </div>
 </section>
 
-<section id="meedia" style="background:var(--surface);border-top:1px solid var(--line);">
+<section id="meedia" class="labi" style="background:var(--surface);border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">In the media</p>
@@ -716,6 +746,30 @@
         if (c) c.style.fontSize = "clamp(18px,2.6vw,26px)";
       }
     }catch(e){}
+  })();
+  (function(){
+    var k = document.getElementById("kinkekaart");
+    function ava(){ if (location.hash === "#kinkekaart") k.open = true; }
+    if (matchMedia("(max-width:620px)").matches) k.open = false;
+    ava(); addEventListener("hashchange", ava);
+  })();
+  (function(){
+    var kast = document.querySelector(".karud"), rahu = matchMedia("(prefers-reduced-motion:reduce)").matches, ootel = false;
+    var K = [[-.12,.2,1.1,.16,-10],[.64,.45,.8,.3,12],[-.02,.7,.65,.16,-4],[.7,.95,1.05,.3,8]].map(function(a){
+      var i = new Image(); i.src = "../pildid/karu.svg"; i.alt = ""; kast.appendChild(i); return [i].concat(a);
+    });
+    function joonista(){
+      ootel = false;
+      var w = innerWidth, h = innerHeight, yks = Math.min(w * .5, 380), y = rahu ? 0 : scrollY;
+      K.forEach(function(k){
+        var s = yks * k[3], ring = Math.max(h, yks * 1.6) + yks * 1.75, t = ((k[2] * ring - y * k[4]) % ring + ring) % ring - yks * 1.5;
+        k[0].style.width = s + "px";
+        k[0].style.transform = "translate3d(" + k[1] * w + "px," + t.toFixed(1) + "px,0) rotate(" + k[5] + "deg)";
+      });
+    }
+    function telli(){ if (!ootel) { ootel = true; requestAnimationFrame(joonista); } }
+    if (!rahu) addEventListener("scroll", telli, {passive:true});
+    addEventListener("resize", telli); joonista();
   })();
 </script>
 

@@ -321,6 +321,35 @@
 
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{animation:none !important;transition:none !important;}}
 
+  /* ---------- KARU TAUSTAL ---------- */
+  .karud{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+  .karud img{position:absolute;top:0;left:0;height:auto;max-width:none;opacity:.085;will-change:transform;}
+  .labi{background:rgba(20,18,14,.6) !important;}
+  .partner-sec{background:rgba(6,6,6,.45);}
+  /* ---------- TELEFONIS LÜHEM ---------- */
+  .kingi summary{font-family:"Archivo",sans-serif;font-size:19px;font-weight:800;margin:0 0 8px;list-style:none;}
+  .kingi summary::-webkit-details-marker{display:none;}
+  @media(min-width:621px){.kingi summary{pointer-events:none;}}
+  @media(max-width:620px){
+    section{padding:44px 0;}
+    .sec-head{margin-bottom:24px;}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .stat{padding:20px 16px;}
+    .stat .num{font-size:36px;} .stat .num.word{font-size:29px;}
+    .bout{padding:14px 0;gap:4px 16px;align-items:start;}
+    .bout .how{margin-top:2px;} .bout .how small{display:inline;margin-left:8px;}
+    .honours{gap:10px;margin-top:24px;} .honour{padding:14px 16px;} .honour h3{margin-bottom:2px;}
+    .puuris{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px;scroll-padding:0 24px;scrollbar-width:none;}
+    .puuris img{flex:0 0 84%;scroll-snap-align:start;}
+    .offer div{padding:16px;} .offer h3{margin-bottom:3px;} .reach{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .reach h3{font-size:25px;} .reach div:first-child{grid-column:1/-1;}
+    .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;} .contact-grid div:first-child{grid-column:1/-1;}
+    .kingi{padding:0;margin-top:22px;}
+    .kingi summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;margin:0;cursor:pointer;}
+    .kingi summary::after{content:"+";font-size:26px;font-weight:500;color:var(--gold-bright);}
+    .kingi[open] summary::after{content:"−";}
+  }
+
   .keel{position:static;padding:10px 0 2px;}
   .tpea{padding-top:clamp(36px,6vw,72px);}
   .tpea-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;}
@@ -330,7 +359,7 @@
   .faktid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin:40px 0 0;font-family:"Archivo",sans-serif;}
   .faktid dt{font-size:14px;color:var(--muted);}
   .faktid dd{margin:3px 0 0;font-size:17px;font-weight:700;line-height:1.35;}
-  .hele{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .hele{background:rgba(20,18,14,.6);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .sammud{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px 40px;}
   .sammud li{counter-increment:s;}
   .sammud li::before{content:counter(s);font-family:"Archivo",sans-serif;font-weight:900;font-size:52px;line-height:1;color:var(--gold-bright);}
@@ -351,6 +380,7 @@
 <body>
 <nav class="keel" aria-label="Language"><div class="wrap"><a href="/privaatsus/" hreflang="et">EST</a><a href="/ru/privaatsus/" hreflang="ru">РУС</a><a href="/en/privaatsus/" hreflang="en" aria-current="true">ENG</a></div></nav>
 <nav class="menu" aria-label="Page menu"><div class="wrap"><a href="/en/">Home</a><a href="/en/eratreening/">Private training</a><a href="/en/#kontakt">Contact</a></div></nav>
+<div class="karud" aria-hidden="true"></div>
 <main>
 <section><div class="wrap priv"><p class="eyebrow">Raigo Kutsar</p><h1>Privacy</h1>
 <p>When you book a session, I ask for your name, email, experience, level, goal and, if you wish, information about your health. Answering about health is voluntary and needs your separate consent.</p><p>I use the answers only to decide whether the training suits you and to run it safely. I am the one who sees them. Booking runs through Cal.com, which stores the form data.</p><p>If you want to see, correct or delete your data, write to <a href="mailto:kutsarraigo@gmail.com">kutsarraigo@gmail.com</a>.</p></div></section>
@@ -361,5 +391,26 @@
     <div class="jalg"><a href="/en/eratreening/">Private training</a><a href="/en/#koostoo">Partnership</a><a href="/en/privaatsus/">Privacy</a><a href="https://www.instagram.com/raigokutsar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@raigokutsar" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@EestiKaru" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/raigokutsar/" target="_blank" rel="noopener">Facebook</a></div>
   </div>
 </footer>
+<script>
+  (function(){
+    var kast = document.querySelector(".karud"), rahu = matchMedia("(prefers-reduced-motion:reduce)").matches, ootel = false;
+    // koht laiuses, algkoht ringil, suurus, kiirus, kalle; sama poole karudel on sama kiirus, siis nad ei kattu
+    var K = [[-.12,.2,1.1,.16,-10],[.64,.45,.8,.3,12],[-.02,.7,.65,.16,-4],[.7,.95,1.05,.3,8]].map(function(a){
+      var i = new Image(); i.src = "/pildid/karu.svg"; i.alt = ""; kast.appendChild(i); return [i].concat(a);
+    });
+    function joonista(){
+      ootel = false;
+      var w = innerWidth, h = innerHeight, yks = Math.min(w * .5, 380), y = rahu ? 0 : scrollY;
+      K.forEach(function(k){
+        var s = yks * k[3], ring = Math.max(h, yks * 1.6) + yks * 1.75, t = ((k[2] * ring - y * k[4]) % ring + ring) % ring - yks * 1.5;
+        k[0].style.width = s + "px";
+        k[0].style.transform = "translate3d(" + k[1] * w + "px," + t.toFixed(1) + "px,0) rotate(" + k[5] + "deg)";
+      });
+    }
+    function telli(){ if (!ootel) { ootel = true; requestAnimationFrame(joonista); } }
+    if (!rahu) addEventListener("scroll", telli, {passive:true});
+    addEventListener("resize", telli); joonista();
+  })();
+</script>
 </body>
 </html>
