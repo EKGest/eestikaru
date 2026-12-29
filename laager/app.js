@@ -79,7 +79,7 @@ function tanaVaade(A){let o='';const h=A.hommikud.find(x=>x.d===A.tana),uus=hind
 const paar=A=>'lifedashboard://pair#v=1&url='+encodeURIComponent(API+'?t='+A.toiduVoti)+'&secret='+A.toiduVoti.slice(0,20)+'&name=P%C3%A4evalogi&sources=health_connect';
 const juhend=A=>`<section><h2>${A.toituOlnud?'Ühenda uuesti':'Ühenda MyFitnessPal'}</h2><p>Seda on vaja teha üks kord, kulub umbes 5 minutit. Tasuta MyFitnessPalist piisab.</p><ol>
 <li><b>MyFitnessPalis</b> ava Rohkem (More), siis Apps & Devices, otsi Health Connect, vajuta Connect ja luba kõik.</li>
-<li><b>Laadi abiäpp Life Dashboard.</b> Ava leht ja vajuta failile app-release.apk. Telefon küsib luba paigaldada, luba see. Google Plays maksab sama äpp raha, siin on see tasuta.<a class="pea" href="https://github.com/owen282000/life-dashboard-companion-app/releases/latest" target="_blank" rel="noopener">Ava allalaadimine</a></li>
+<li><b>Laadi abiäpp Life Dashboard.</b> Fail app-release.apk laaditakse kohe alla. Ava see teatest või kaustast Allalaadimised. Kui telefon küsib, luba Chrome'il äppe paigaldada. Google Plays maksab sama äpp raha, siin on see tasuta.<a class="pea" href="https://github.com/owen282000/life-dashboard-companion-app/releases/latest/download/app-release.apk" target="_blank" rel="noopener">Laadi alla</a></li>
 <li><b>Ühenda abiäpp siia.</b> Kui see on paigaldatud, vajuta nuppu ja siis Pair.<a class="pea" href="${e(paar(A))}">Ühenda</a></li>
 <li><b>Abiäpis</b> vali Health all What to send ainult <b>Nutrition</b>, vajuta Grant ja luba ka taustal lugemine. Siis Sync Now.</li></ol></section>`;
 function sookVaade(A){const p=toit(A),s=p.s,ohtu=new Date().getHours()>=19;if(!A.toituOlnud)return juhend(A);
