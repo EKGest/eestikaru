@@ -15,7 +15,7 @@ async function kysi(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),
 async function synk(){if(!S.v||!API||laeb)return;laeb=true;try{let x=null;
   while(S.jrk.length){const o=S.jrk[0];try{x=await kysi(o)}catch(z){if(!['vigane','kuupaev'].includes(z.kood))throw z;teade='Üht vana kirjet ei võetud vastu, see jäi salvestamata.'}S.jrk=S.jrk.filter(y=>y!==o);hoia()}
   if(!x)x=await kysi({a:'seis'});const {ok,...s}=x;S.seis=s;viga=''}
- catch(z){viga=z.kood==='voti'?'voti':'levi'}laeb=false;hoia();if(!pooleli())joonista();else olek();if(S.jrk.length&&!viga)synk()}
+ catch(z){viga=z.kood==='voti'?'voti':z.kood?'tabel':'levi'}laeb=false;hoia();if(!pooleli())joonista();else olek();if(S.jrk.length&&!viga)synk()}
 function saada(o){S.jrk=S.jrk.filter(x=>!(x.a===o.a&&(x.d||x.id)===(o.d||o.id)));S.jrk.push(o);hoia();synk()}
 /* Mida äpp näitab: tabeli seis ja selle peal veel saatmata kirjed. */
 function andmed(){const s=S.seis,h=[...s.hommikud],r=[...s.hinnangud];let pea=s.pea||null;if(s.pea===undefined&&h.some(x=>x.d===tana()&&x.kohad.includes('Pea')))pea={d:tana(),tase:0};
@@ -199,7 +199,7 @@ function graafik(id,R,k,piir){const g=$('#'+id);if(!g)return;const uni=k==='uni'
  if(uni){const w=Math.min(18,(W-L)/15-4);a.forEach((n,i)=>{if(n!=null)o+=`<path d="M${X(i)-w/2} ${Y(0)}V${Y(n)+4}q0-4 4-4h${w-8}q4 0 4 4V${Y(0)}z" fill="var(--kuld)"/>`});o+=`<line x1="${L}" x2="${W}" y1="${Y(piir)}" y2="${Y(piir)}" stroke="var(--ink)" stroke-dasharray="5 4"/>`}
  else{const pt=a.map((_,i)=>{const q=a.slice(Math.max(0,i-6),i+1).filter(x=>x!=null);return q.length>=3?X(i)+','+Y(kesk(q)):''}).filter(Boolean);o+=`<polyline fill="none" stroke="var(--kuld)" stroke-width="2.5" stroke-linejoin="round" points="${pt.join(' ')}"/>`;a.forEach((n,i)=>{if(n!=null)o+=`<circle cx="${X(i)}" cy="${Y(n)}" r="4" fill="var(--ink)" stroke="var(--pind)" stroke-width="2"/>`})}
  g.innerHTML=o;g.onpointermove=g.onpointerdown=q=>{const i=Math.max(0,Math.min(14,Math.round((q.clientX-g.getBoundingClientRect().left-L-10)/(W-L-20)*14)));$(uni?'#juni':'#jkaal').textContent=(i===14?'Täna':lyh(R[i].d))+': '+(a[i]==null?'andmed puuduvad':k1(a[i])+(uni?' tundi':' kg'))}}
-const olekuTekst=()=>viga==='levi'?(S.jrk.length?'Ühendust ei ole. Sinu kirje on telefonis alles ja läheb ise teele, kui levi tagasi on.':'Ühendust ei ole, näitan viimati saadud andmeid.'):viga==='voti'?'See link enam ei kehti. Ava äpp uuesti oma tabeli lehelt "Minu link".':teade;
+const olekuTekst=()=>viga==='levi'?(S.jrk.length?'Ühendust ei ole. Sinu kirje on telefonis alles ja läheb ise teele, kui levi tagasi on.':'Ühendust ei ole, näitan viimati saadud andmeid.'):viga==='tabel'?(S.jrk.length?'Tabel ei võtnud kirjet praegu vastu. See on telefonis alles ja proovin hiljem uuesti.':'Tabel ei vasta praegu korralikult, näitan viimati saadud andmeid.'):viga==='voti'?'See link enam ei kehti. Ava äpp uuesti oma tabeli lehelt "Minu link".':teade;
 function olek(){let b=$('#olek');const t=olekuTekst();if(!t){b&&b.remove();return}if(!b){b=document.createElement('section');b.id='olek';b.className='teade';b.setAttribute('role','status');$('#vaade').prepend(b)}b.innerHTML=`<p>${e(t)}</p>`}
 let paevSeis=tana();
 function joonista(){$('#pealk').textContent=vaade==='tana'?(new Date().getHours()<11?'Tere hommikust':'Täna'):{sook:'Söök',areng:'Areng'}[vaade];
