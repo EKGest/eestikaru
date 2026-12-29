@@ -33,3 +33,4 @@ a.pea{display:grid;place-items:center;text-decoration:none}a{color:var(--kuld)}
 ol{margin:0;padding-left:22px;display:grid;gap:14px}ol .pea,ol .nupp{margin-top:8px}
 .nupp.lai{width:100%}
 .maas{color:var(--viga);font-weight:700}.otsus .pea{background:#0a0a0a;color:var(--ink)}
+.pilt img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:8px}
