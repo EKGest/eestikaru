@@ -77,7 +77,8 @@ function tanaVaade(A){let o='';const h=A.hommikud.find(x=>x.d===A.tana),uus=hind
  if(A.push&&'PushManager' in window)o+=`<section><h2>Meeldetuletus</h2><p>${A.teavitus&&siinPush?'Sees. Hommikul kella 8 ja 9 vahel, kui enesetunne on kirjas puudu, ja õhtul kella 20 ja 21 vahel, kui trenn on hindamata.':'Telefon tuletab hommikul enesetunnet ja õhtul hindamata trenni meelde.'}</p><button class="${A.teavitus&&siinPush?'link':'pea'}" data-push>${A.teavitus&&siinPush?'Lülita välja':'Lülita sisse'}</button></section>`;
  return o}
 const paar=A=>'lifedashboard://pair#v=1&url='+encodeURIComponent(API+'?t='+A.toiduVoti)+'&secret='+A.toiduVoti.slice(0,20)+'&name=P%C3%A4evalogi&sources=health_connect';
-const juhend=A=>`<section><h2>${A.toituOlnud?'Ühenda uuesti':'Ühenda MyFitnessPal'}</h2><p>Seda on vaja teha üks kord, kulub umbes 5 minutit. Tasuta MyFitnessPalist piisab.</p><ol>
+const abiSeis=A=>{const m=A.abi||'',mis=m.slice(17),kell=m?`${lyh(m.slice(0,10))} kell ${m.slice(11,16).replace(':','.')}`:'';return `<section><h2>${!m?'Abiäpp ei ole veel ühenduses':mis==='tühi'?'Abiäpp saadab, aga söök puudub':'Abiäpp on ühendatud'}</h2><p>${!m?'Life Dashboardist ei ole siia midagi jõudnud. Tee allpool olevad sammud.':`Viimane märk tuli ${kell}. ${A.toituOlnud?'':'Sööki ei ole veel tulnud. Kontrolli, et MyFitnessPalis on Health Connect ühendatud ja Life Dashboardis on What to send all Nutrition sees. Siis logi üks söök ja vajuta Life Dashboardis Sync Now.'}`}</p><button class="nupp lai" data-uuenda>Kontrolli uuesti</button></section>`};
+const juhend=A=>abiSeis(A)+`<section><h2>${A.toituOlnud?'Ühenda uuesti':'Ühenda MyFitnessPal'}</h2><p>Seda on vaja teha üks kord, kulub umbes 5 minutit. Tasuta MyFitnessPalist piisab.</p><ol>
 <li><b>MyFitnessPalis</b> ava Rohkem (More), siis Apps & Devices, otsi Health Connect, vajuta Connect ja luba kõik.</li>
 <li><b>Laadi abiäpp Life Dashboard.</b> Fail app-release.apk laaditakse kohe alla. Ava see teatest või kaustast Allalaadimised. Kui telefon küsib, luba Chrome'il äppe paigaldada. Google Plays maksab sama äpp raha, siin on see tasuta.<a class="pea" href="https://github.com/owen282000/life-dashboard-companion-app/releases/latest/download/app-release.apk" target="_blank" rel="noopener">Laadi alla</a></li>
 <li><b>Ühenda abiäpp siia.</b> Kui see on paigaldatud, vajuta nuppu ja siis Pair.<a class="pea" href="${e(paar(A))}">Ühenda</a></li>
@@ -125,6 +126,7 @@ document.addEventListener('click',async x=>{const b=x.target.closest('button');i
  else if('muuda' in d){muuda=d.muuda;M=null;if(muuda[0]==='t'){const A=andmed(),h=A.hinnangud.find(z=>z.id===muuda.slice(1)),t=A.garmin.trennid.find(z=>z.id===h.id);T={t:t||{id:h.id,nimi:h.nimi,kasitsi:true},rpe:h.rpe,keha:h.keha,kohad:[...h.kohad]}}yles=1}
  else if('kasitsi' in d){const n=new Date();T={t:{id:`${tana()} ${p2(n.getHours())}:${p2(n.getMinutes())}`,nimi:'Trenn',kasitsi:true},rpe:0,keha:'',kohad:[]};muuda='t';yles=1}
  else if('loobu' in d){T=null;muuda='';yles=1}else if('juhend' in d){muuda='j';yles=1}
+ else if('uuenda' in d){b.disabled=true;b.textContent='Kontrollin';await synk();joonista();return}
  else if('paigalda' in d){const p=paigaldus;paigaldus=null;joonista();await p.prompt();return}
  else if('push' in d){b.disabled=true;await lylitaPush();return}
  else if(b.id==='salvh'){if(!loeKg())return;const o={a:'hommik',d:tana(),tunne:M.tunne,kaal:M.kaal,kohad:M.kohad,haige:M.haige};M=null;muuda='';teade='';saada(o);yles=1}
