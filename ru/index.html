@@ -232,6 +232,7 @@
   .menu .wrap{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none;}
   .menu a{font-family:"Archivo","Montserrat",sans-serif;font-size:14px;font-weight:700;text-decoration:none;padding:14px 0;white-space:nowrap;color:var(--on-dark);}
   .menu a:hover{color:var(--gold-bright);}
+  @media(max-width:480px){.menu .wrap{gap:4px 16px;}}
   .lai{margin:0;position:relative;background:var(--dark);}
   .lai img{width:100%;height:clamp(230px,56vw,620px);object-fit:cover;}
   .lai::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(6,6,6,.35),transparent 30%,transparent 62%,rgba(6,6,6,.75));}
@@ -291,6 +292,12 @@
   .nupud .btn{margin:0;}
   .vlink{display:inline-block;padding:8px 0 4px;font-family:"Archivo","Montserrat",sans-serif;font-size:15px;font-weight:700;color:var(--gold-bright);text-underline-offset:4px;}
   @media(max-width:480px){.nupud .btn{width:100%;text-align:center;}}
+  .sotsid{display:flex;flex-wrap:wrap;gap:4px 20px;margin:calc(-1*clamp(28px,4vw,48px)) 0 clamp(30px,4vw,52px);font-family:"Archivo","Montserrat",sans-serif;font-size:15px;font-weight:600;}
+  .sotsid a{padding:11px 0;color:var(--on-dark);text-underline-offset:5px;text-decoration-color:var(--gold);}
+  .kaks p.rohkem{margin:18px 0 0;}
+  .rohkem a{color:var(--gold-bright);text-underline-offset:4px;}
+  .jalg{display:flex;flex-wrap:wrap;gap:0 22px;font-family:"Archivo","Montserrat",sans-serif;}
+  .jalg a{padding:11px 0;text-underline-offset:4px;}
   .kingi{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
   .kingi h4{margin:0 0 8px;font-family:"Archivo","Montserrat",sans-serif;font-size:19px;font-weight:800;}
   .kingi .btn-muu{margin-left:0;}
@@ -339,9 +346,10 @@
       <span>Все победы <b>досрочно</b></span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening-ru" target="_blank" rel="noopener">Записаться на тренировку</a>
+      <a class="btn btn-primary" href="eratreening/">Записаться на тренировку</a>
       <a class="btn btn-ghost" href="#koostoo">Сотрудничество</a>
     </div>
+    <div class="sotsid"><a href="https://www.instagram.com/raigokutsar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@raigokutsar" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@EestiKaru" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/raigokutsar/" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/3725066119" target="_blank" rel="noopener">WhatsApp</a></div>
     <div class="claw" aria-hidden="true">
       <span style="height:15px"></span><span style="height:23px"></span><span style="height:28px"></span><span style="height:21px"></span><span style="height:12px"></span>
     </div>
@@ -354,7 +362,7 @@
 </header>
 
 <nav class="menu" aria-label="Меню"><div class="wrap">
-  <a href="#matsid">Бои</a><a href="#fotod">Фото</a><a href="#fannile">Записаться</a><a href="#koostoo">Партнёрам</a><a href="#kontakt">Контакты</a>
+  <a href="#matsid">Бои</a><a href="#fotod">Фото</a><a href="eratreening/">Записаться</a><a href="#koostoo">Партнёрам</a><a href="#kontakt">Контакты</a>
 </div></nav>
 
 <main>
@@ -529,14 +537,15 @@
     <div class="sec-head"><p class="eyebrow">Для всех</p><h2>Приходи на тренировку</h2></div>
     <div class="kaks">
       <article><img src="../pildid/tuletrenni.jpg" alt="Raigo Kutsar улыбается в клетке, обе перчатки подняты" loading="lazy">
-        <div><h3>Персональная тренировка</h3><p>Тренировка подходит всем, даже полным новичкам. Прежде чем подтвердить время, я спрошу про твой опыт, цели и здоровье: хочу точно знать, что я подхожу тебе и твоим целям как тренер.</p>
+        <div><h3>Персональная тренировка ММА в Таллинне</h3><p>Тренировка подходит всем, даже полным новичкам. Прежде чем подтвердить время, я спрошу про твой опыт, цели и здоровье: хочу точно знать, что я подхожу тебе и твоим целям как тренер.</p>
         <p class="koht">Punane 69, Таллинн<br>Длительность 1 час</p>
         <p>Можно прийти с друзьями, всего до четырёх человек.</p>
         <div class="nupud"><a class="btn btn-primary" href="https://cal.com/raigo-kutsar/eratreening-ru" target="_blank" rel="noopener">Выбрать время</a>
         <a class="btn btn-muu" href="https://cal.com/raigo-kutsar/muu-aeg-ru" target="_blank" rel="noopener">Хочу другое время</a>
         <a class="btn btn-muu" href="https://wa.me/3725066119" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
+        <p class="rohkem"><a href="eratreening/">Как проходит тренировка и что взять с собой</a></p>
         <p class="vihje">Если свободное время не подходит, предложи своё. Я посмотрю календарь и отвечу тебе на почту.</p>
-        <div class="kingi"><h4>Подарочная карта</h4><p>Подари тренировку другу или близкому человеку. Напиши мне, и я отвечу, как получить подарочную карту. Карта действует 12 месяцев.</p>
+        <div class="kingi" id="kinkekaart"><h4>Подарочная карта</h4><p>Подари тренировку другу или близкому человеку. Напиши мне, и я отвечу, как получить подарочную карту. Карта действует 12 месяцев.</p>
         <p class="vali">Выбери дизайн</p>
         <img id="kk-suur" src="../pildid/kinkekaart-1-ru.jpg" width="960" height="540" alt="Образец выбранной карты" loading="lazy">
         <div class="kk" role="radiogroup" aria-label="Дизайн карты">
@@ -643,7 +652,7 @@
 <footer>
   <div class="wrap">
     <img src="../pildid/logo-kuldne.svg" width="1200" height="490" alt="Raigo Kutsar">
-    <span>Evecon RAJU &middot; Eesti Karu</span>
+    <div class="jalg"><a href="eratreening/">Персональная тренировка</a><a href="#koostoo">Партнёрам</a><a href="privaatsus/">Конфиденциальность</a><a href="https://www.instagram.com/raigokutsar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@raigokutsar" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@EestiKaru" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/raigokutsar/" target="_blank" rel="noopener">Facebook</a></div>
   </div>
 </footer>
 
