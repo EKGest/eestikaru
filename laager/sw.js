@@ -1,5 +1,5 @@
 // Äpi failid on telefonis olemas ka levita. Andmeid siia ei salvestata.
-const NIMI = 'laager-3', FAILID = ['./', 'index.html', 'app.js', 'seaded.js', 'stiil.css', 'archivo.woff2', 'manifest.webmanifest', 'ikoon-192.png'];
+const NIMI = 'laager-4', FAILID = ['./', 'index.html', 'app.js', 'seaded.js', 'stiil.css', 'archivo.woff2', 'manifest.webmanifest', 'ikoon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('laager-') && x !== NIMI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
