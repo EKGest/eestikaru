@@ -20,8 +20,8 @@ function margiTase(A,m){const M=margid(A,A.tana,m),k=M.reduce((s,x)=>s+x.k,0),ei
 const lagi=(i,tase)=>{const r=kavaRpe(i);return tase>=2?Math.min(r,5):tase===1?Math.min(r,Math.max(5,r-2)):r};
 const TAHTIS=i=>{const l=kavaLiik(i);return i.v||i.o?0:l==='Sparring'?5:l==='Jõud'?4:l==='Kardio'?(kavaRpe(i)>=7?3:1):2};
 const mitteLisa=(A,d)=>!!A.kavaLopp&&d>=edasi(A.kavaLopp,-13);
-/* Prognoos: mis on tehtud pluss mis on veel kavas, võrreldes nelja eelmise nädala keskmisega. */
-function nadalaOotus(A){const M=nadal(A.tana),P=koormusPaevad(A,M),n=P.reduce((s,x)=>s+(x.d<A.tana?x.t:Math.max(x.t,x.k)),0),V=[1,2,3,4].map(i=>koormusPaevad(A,edasi(M,-7*i))).filter(p=>p.filter(x=>x.t).length>=3).map(p=>p.reduce((s,x)=>s+x.t,0));return {n,v:V.length>=3?kesk(V):null,suhe:V.length>=3?n/kesk(V):null}}
+/* Prognoos: mis on tehtud pluss mis on veel kavas, võrreldes nelja eelmise nädala keskmisega. Võrreldakse ainult siis, kui eelmised nädalad on kasutaja enda hinnanguga: pulsi järgi pakutud raskus tuleb madalam ja nädal paistaks siis alati liiga raske. */
+function nadalaOotus(A){const M=nadal(A.tana),P=koormusPaevad(A,M),n=P.reduce((s,x)=>s+(x.d<A.tana?x.t:Math.max(x.t,x.k)),0),V=[1,2,3,4].map(i=>koormusPaevad(A,edasi(M,-7*i))).filter(p=>{const T=p.flatMap(x=>x.T).filter(x=>x.seos!=='soojendus'&&x.seos!=='lopp');return T.length>=3&&T.filter(x=>x.rpe!=null).length>=T.length*.7}).map(p=>p.reduce((s,x)=>s+x.t,0)),v=V.length>=3?kesk(V):null;return {n,v,suhe:v?n/v:null}}
 function paeviJarjest(A){const X=omad(A).filter(x=>x.seos!=='soojendus');let n=0;while(X.some(x=>x.d===edasi(A.tana,-1-n)))n++;return n}
 const rida=(i,uus)=>[[i.n,i.t].filter(Boolean).join(', '),uus];
 function ettepanek(A,m,d){if(A.vait||A.labi||d.tase>=3||A.pea&&A.pea.tase<2||kavaTehtud(A))return null;
@@ -33,9 +33,10 @@ function ettepanek(A,m,d){if(A.vait||A.labi||d.tase>=3||A.pea&&A.pea.tase<2||kav
  if(jarjest>=7&&!spar&&!TT.length)return teeb('puhkepaev','Võta täna puhkepäev',K.map(i=>J(i,'Täna ära tee')),`Oled treeninud ${jarjest} päeva järjest.`);
  /* Nädala kohta üks kord, muidu tuleks sama jutt iga päev. */
  const varem=(A.muudatused||[]).some(x=>x.r==='nadal'&&x.d>=nadal(A.tana)&&x.d<A.tana);
- if(O.suhe>1.1){if(varem)return null;const pr=Math.round((O.suhe-1)*100),mk=`Nädal tuleb umbes ${pr}% raskem kui neli eelmist keskmiselt.`,o=K.filter(i=>i.o),ees=A.kava.filter(i=>i.d>=A.tana&&i.d<=edasi(nadal(A.tana),6)&&!i.v&&kavaLiik(i)!=='Juhendasin'),min=Math.min(...ees.map(TAHTIS));
+ if(O.suhe>1.1){if(varem)return null;const pr=Math.round((O.suhe-1)*100),mk=`Nädal tuleb umbes ${pr}% raskem kui neli eelmist keskmiselt.`,kerge=i=>kavaLiik(i)==='Kardio'&&kavaRpe(i)<=5,o=K.filter(i=>i.o&&!kerge(i));
+  /* Rahulikku kardiot ei jäeta ära: see väsitab vähe ja aitab taastuda. Maha võetakse vabatahtlik raske trenn, väga raskel nädalal tehnikatrenni tempo. */
   if(o.length)return teeb('nadal','Jäta täna üks trenn vahele',o.map(i=>J(i,'Jäta ära')),mk);
-  if(O.suhe>1.3&&min<4){const y=K.find(i=>TAHTIS(i)===min);if(y)return teeb('nadal','Jäta täna üks trenn vahele',[J(y,'Jäta ära')],mk+' See on ülejäänud nädala kõige vähem tähtis trenn.')}return null}
+  const y=O.suhe>1.3&&K.find(i=>['Püsti','Maadlus','MMA'].includes(kavaLiik(i))&&lagi(i,1)<kavaRpe(i));if(y)return {...teeb('nadal','Hoia täna tehnikatrenn kergemana',[J(y,`Sama trenn, kuni ${lagi(y,1)}/10`)],mk),tase:1};return null}
  /* Vahele jäänud sparring või jõutrenn kuni kahe päeva tagant, ainult siis, kui raske päev kõrval ei ole. */
  if(!mitteLisa(A,A.tana)&&!TT.length&&jarjest<6){const X=omad(A),raskeP=n=>A.kava.some(i=>i.d===edasi(A.tana,n)&&(raskeKava(i)||kavaRpe(i)>=8||kavaLiik(i)==='Sparring'))||X.some(x=>x.d===edasi(A.tana,n)&&oliRaske(x));
   if(![-1,0,1].some(n=>raskeP(n)))for(const n of [-1,-2]){const dd=edasi(A.tana,n),i=A.kava.find(i=>i.d===dd&&TAHTIS(i)>=4&&!X.some(x=>x.liik===kavaLiik(i)&&x.d>=dd)&&!X.some(x=>x.d===dd&&!x.liik));
