@@ -6,8 +6,9 @@ const maxPulss=A=>Math.max(170,...A.garmin.trennid.filter(t=>t.max&&t.max<=205&&
 function siledaks(h){let v=h.find(x=>x);const a=h.map(x=>v=x||v);return a.map((_,i)=>kesk(a.slice(Math.max(0,i-1),i+2)))}
 function poorded(h,T){const P=[];let hi=0,lo=0,s=0;for(let i=1;i<h.length;i++){if(s>=0&&h[i]>h[hi])hi=i;if(s<=0&&h[i]<h[lo])lo=i;
   if(s>=0&&h[hi]-h[i]>=T){P.push(['H',hi]);s=-1;lo=i}else if(s<=0&&h[i]-h[lo]>=T){P.push(['L',lo]);s=1;hi=i}}if(s>0)P.push(['H',hi]);return P}
-/* Raund: pulss tõuseb pausi põhjast tipuni. Sobiv tundlikkus valitakse nii, et raundide arv klapib teada arvuga, muidu nii, et raundid on ühepikkused. */
-function leiaRaundid(p,h,max,n){const S=p.s,valmis=R=>R.map((x,i)=>{const o=h.slice(x.a,x.b+1),tipp=Math.max(...o),lk=h.slice(x.b,x.b+Math.round(60/S)+1);return {...x,nr:i+1,kesk:Math.round(kesk(o)),tipp:Math.round(tipp),lang:lk.length>=40/S?Math.round(h[x.b]-Math.min(...lk)):null,s:(x.b-x.a)*S}});
+/* Langust loetakse ainult raundide vahel, pärast viimast raundi võib trenn edasi käia.
+   Raund: pulss tõuseb pausi põhjast tipuni. Sobiv tundlikkus valitakse nii, et raundide arv klapib teada arvuga, muidu nii, et raundid on ühepikkused. */
+function leiaRaundid(p,h,max,n){const S=p.s,valmis=R=>R.map((x,i)=>{const o=h.slice(x.a,x.b+1),tipp=Math.max(...o),lk=h.slice(x.b,x.b+Math.round(60/S)+1);return {...x,nr:i+1,kesk:Math.round(kesk(o)),tipp:Math.round(tipp),lang:i<R.length-1&&lk.length>=40/S?Math.round(h[x.b]-Math.min(...lk)):null,s:(x.b-x.a)*S}});
  let L=[];try{L=JSON.parse(p.l||'[]')}catch{}
  const r=L.filter(x=>x[1]>=150&&x[1]<=420).map(([a,d])=>({a:Math.round(a/S),b:Math.min(h.length-1,Math.round((a+d)/S))})).filter(x=>x.a>=0&&x.b>x.a&&Math.max(...h.slice(x.a,x.b+1))>=max*.8);
  if(r.length>=3&&L.length>r.length)return {alus:'ringid',R:valmis(r)};
@@ -16,7 +17,7 @@ function leiaRaundid(p,h,max,n){const S=p.s,valmis=R=>R.map((x,i)=>{const o=h.sl
   for(let i=0;i<P.length;i++)if(P[i][0]==='H'&&h[P[i][1]]>=max*.82){const a=i?P[i-1][1]:0,lo=i+1<P.length?P[i+1][1]:h.length-1;let b=P[i][1];const piir=h[b]-Math.max(4,.15*(h[b]-h[lo]));for(let j=lo;j>b;j--)if(h[j]>=piir){b=j;break}K.push({a,b})}
   /* Soojendus sulab sageli esimese raundiga kokku: siis võetakse teiste raundide tavaline pikkus. */
   const m0=K.slice(1).map(x=>x.b-x.a).sort((x,y)=>x-y),med=m0[m0.length>>1];if(K.length>2&&med&&K[0].b-K[0].a>med*1.25)K[0].a=Math.max(0,K[0].b-med);
-  const R=K.filter(x=>(x.b-x.a)*S>=100&&(x.b-x.a)*S<=540);if(R.length<3||R.length>12)continue;
+  const R0=K.filter(x=>(x.b-x.a)*S>=100&&(x.b-x.a)*S<=540),pk=R0.map(x=>x.b-x.a).sort((x,y)=>x-y),R=R0.filter(x=>x.b-x.a>=pk[pk.length>>1]*.6);if(R.length<3||R.length>12)continue;
   const d=R.map(x=>x.b-x.a),m=kesk(d),cv=Math.sqrt(kesk(d.map(x=>(x-m)**2)))/m,hind=cv-.03*Math.min(R.length,8)+(n?Math.abs(R.length-n)*.5:0)+(R.length>8?.3:0);if(!parim||hind<parim.hind)parim={hind,cv,R}}
  return parim&&parim.cv<.5?{alus:'pulss',R:valmis(parim.R)}:null}
 const kavasRaunde=(A,d)=>{for(const i of A.kava.filter(i=>i.d===d&&kavaLiik(i)==='Sparring')){const m=/(\d)\s*[×x]\s*\d/.exec(i.n+' '+i.t+' '+i.j);if(m)return +m[1]}return 0};
