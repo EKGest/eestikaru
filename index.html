@@ -132,6 +132,9 @@
   .nf-label{font-family:"Archivo",sans-serif;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0;}
   .nf-main{font-family:"Archivo",sans-serif;font-size:clamp(20px,3.3vw,30px);font-weight:800;letter-spacing:-.02em;margin:6px 0 0;}
   .nf-sub{color:var(--muted);font-size:16px;margin:2px 0 0;}
+  .nf-logo{width:auto;height:60px;align-self:center;}
+  .nf-nupud{margin-top:16px;}
+  .nf-grid:has(.nf-logo){align-items:center;}
   .nf-count{margin-left:auto;font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(24px,4vw,38px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--gold);}
   .nf-count small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
 
@@ -292,6 +295,7 @@
   .nupud .btn{margin:0;}
   .vlink{display:inline-block;padding:8px 0 4px;font-family:"Archivo",sans-serif;font-size:15px;font-weight:700;color:var(--gold-bright);text-underline-offset:4px;}
   @media(max-width:480px){.nupud .btn{width:100%;text-align:center;}}
+  @media(max-width:620px){.nf-logo{height:48px;}.nf-grid>div:not(.nf-count){order:1;flex:1 0 100%;}.nf-count{text-align:right;}.nf-nupud{gap:8px;}.nf-nupud .btn{flex:1 1 auto;width:auto;padding-left:12px;padding-right:12px;letter-spacing:.06em;}}
   .sotsid{display:flex;flex-wrap:wrap;gap:4px 20px;margin:calc(-1*clamp(28px,4vw,48px)) 0 clamp(30px,4vw,52px);font-family:"Archivo",sans-serif;font-size:15px;font-weight:600;}
   .sotsid a{padding:11px 0;color:var(--on-dark);text-underline-offset:5px;text-decoration-color:var(--gold);}
   .kaks p.rohkem{margin:18px 0 0;}
@@ -397,10 +401,13 @@
 <main>
 <div class="nextfight">
   <div class="wrap nf-grid">
+    <img class="nf-logo" src="/pildid/raju-21.svg" alt="Evecon RAJU 21" width="131" height="60">
     <div>
       <p class="nf-label" id="nf-label">Järgmine matš</p>
       <p class="nf-main" id="nf-main">Evecon RAJU 21</p>
       <p class="nf-sub" id="nf-sub">10. aprill 2027, Tondiraba jäähall, Tallinn. Vastane selgub</p>
+      <div class="nupud nf-nupud" id="nf-nupud"><a class="btn btn-primary" href="https://fienta.com/et/raju21" target="_blank" rel="noopener">Osta pilet</a>
+      <a class="btn btn-muu" href="https://mmaraju.com/et/otseulekanne/" target="_blank" rel="noopener">Otseülekanne</a></div>
     </div>
     <div class="nf-count" id="countdown" aria-live="polite"><span id="cd-num">&mdash;</span><small id="cd-lbl">päeva jäänud</small></div>
   </div>
@@ -746,6 +753,7 @@
         else { set("cd-num", String(days)); set("cd-lbl", days === 1 ? "päev jäänud" : "päeva jäänud"); }
       } else {
         set("nf-label", "Viimane matš");
+        document.getElementById("nf-nupud").remove();
         if (f.result){ set("cd-num", f.result); set("cd-lbl", "tulemus"); }
         else { set("cd-num", "—"); set("cd-lbl", "tulemus lisandub"); }
         var c = document.getElementById("countdown");
