@@ -52,7 +52,10 @@ td:not(:first-child):not(:last-child){white-space:nowrap}td:first-child{overflow
 .kovad{display:grid;grid-template-columns:repeat(auto-fit,minmax(32px,1fr));gap:6px}.kovad .nupp{padding:0}
 .fv{display:grid;gap:6px}.kolm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kolm .nupp{padding:0 2px}
 .liigid summary{justify-content:start;gap:6px}.liigid summary::after{display:none}.liigid .muuda{text-decoration:underline;margin-left:auto}.liigid .rida{margin-top:8px}
-svg.tulbad{height:auto;aspect-ratio:340/150;touch-action:manipulation}svg.tulbad g{cursor:pointer}svg.tulbad .nyyd{fill:var(--ink);font-weight:800}
+svg.tulbad{height:auto;aspect-ratio:340/164;touch-action:manipulation}svg.tulbad g{cursor:pointer}svg.tulbad .nyyd{fill:var(--ink);font-weight:800}
 .fd{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0}.fd i{width:13px;height:13px;border-radius:50%;border:2px solid var(--viga)}.fd i.jah{background:var(--ok);border-color:var(--ok)}.fd i.osa{border-color:var(--jalgi);background:linear-gradient(90deg,var(--jalgi) 50%,transparent 50%)}
 a.link{display:flex;align-items:center}.hinded td:last-child{white-space:nowrap}
 @media(max-width:345px){.rongas span{font-size:13px}.kolm .nupp{font-size:14px}}
+
+.nk summary>span:first-child{flex:1}.nkp{text-align:right;white-space:nowrap}.nkp em{font-style:normal;font-size:15px}
+.paevinfo p{margin:0}.paevinfo .link{display:block;text-align:left}
