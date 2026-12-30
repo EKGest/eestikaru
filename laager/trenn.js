@@ -25,7 +25,8 @@ function leiaRaundid(p,h,max,n){const S=p.s,valmis=R=>R.map((x,i)=>{const o=h.sl
  return parim&&parim.cv<.5?{alus:'pulss',R:valmis(parim.R)}:null}
 const kavasRaunde=(A,d)=>{for(const i of A.kava.filter(i=>i.d===d&&kavaLiik(i)==='Sparring')){const m=/(\d)\s*[×x]\s*\d/.exec(i.n+' '+i.t+' '+i.j);if(m)return +m[1]}return 0};
 const malu={},onV=x=>VOITLUS.includes(x.liik)||!x.liik&&/võitlus/i.test(x.nimi);
-function analyys(A,x){const p=(A.pulss||[]).find(y=>y.id===x.id);if(!p||p.p.length<120||valeMoot(x))return null;const naha=maxPulss(A),z=tsoonid(p),max=z&&z.max||garminMax(A)||naha,n=x.h&&x.h.raundid||kavasRaunde(A,x.d),v=[x.id,p.p.length,max,n,x.liik].join();if(malu[v])return malu[v];
+function analyys(A,x){const p=(A.pulss||[]).find(y=>y.id===x.id);if(!p||p.p.length<120||valeMoot(x))return null;/* Kui kellas on suurimat pulssi vahepeal muudetud, loetakse vanemad trennid praeguste piiridega, muidu ei ole need võrreldavad. */
+ const naha=maxPulss(A),zk=tsoonid(p),gm=garminMax(A),z=zk&&(!zk.max||zk.max===gm)?zk:null,max=gm||naha,n=x.h&&x.h.raundid||kavasRaunde(A,x.d),v=[x.id,p.p.length,max,n,x.liik].join();if(malu[v])return malu[v];
  const h0=pulsid(p),h=siledaks(h0),on=h0.filter(y=>y),osa=(a,b)=>Math.round(on.filter(y=>y>=max*a&&y<max*b).length*p.s/60);
  const ts=z?z.ts:[osa(0,.7),osa(.7,.8),osa(.8,.9),osa(.9,9)];return malu[v]={p,h,max,n,ts,viis:z?`${Math.floor(z.viis/60)}:${p2(z.viis%60)}`:ts[3]+' min',p5:z&&z.p5||max*.9,rd:onV(x)?leiaRaundid(p,h,naha,n):null,kesk:p.k||Math.round(kesk(on)),tipp:p.t||Math.max(...on)}}
 const taastus=a=>a.rd?kesk(a.rd.R.map(r=>r.lang)):null;
