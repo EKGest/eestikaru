@@ -17,7 +17,7 @@ const HOOG=['tunne','rhr','unirida'];
 function margiTase(A,m){const M=margid(A,A.tana,m),k=M.reduce((s,x)=>s+x.k,0),eile=margid(A,edasi(A.tana,-1),A.hommikud.find(x=>x.d===edasi(A.tana,-1)));
  return {M,tase:k>=2?2:M.some(x=>HOOG.includes(x.id))?1:0,jalgi:k===1&&!M.some(x=>HOOG.includes(x.id)),puhka:M.length>=3||M.length>=2&&eile.length>=2}}
 /* Kui raskelt kavas trenni teha: sama number läheb ettepanekusse, kava juurde ja päeva juhisesse. */
-const lagi=(i,tase)=>{const r=kavaRpe(i);return tase>=2?Math.min(r,5):tase===1?Math.min(r,Math.max(5,r-2)):r};
+const lagi=(i,tase)=>{const r=kavaRpe(i);return tase>=2?Math.min(r,5):tase===1?Math.min(r,onRaskeKK(i)?5:Math.max(5,r-2)):r};
 const TAHTIS=i=>{const l=kavaLiik(i);return i.v||i.o?0:l==='Sparring'?5:l==='Jõud'?4:l==='Kardio'?(kavaRpe(i)>=7?3:1):2};
 const mitteLisa=(A,d)=>!!A.kavaLopp&&d>=edasi(A.kavaLopp,-13);
 /* Prognoos: mis on tehtud pluss mis on veel kavas, võrreldes nelja eelmise nädala keskmisega. Võrreldakse ainult siis, kui eelmised nädalad on kasutaja enda hinnanguga: pulsi järgi pakutud raskus tuleb madalam ja nädal paistaks siis alati liiga raske. */

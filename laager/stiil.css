@@ -37,7 +37,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:14px}ol .pea,ol .nupp{margin-top:
 svg.pj{height:auto;aspect-ratio:340/150}svg.pj text{font-size:13px}
 section details>h3,section details>.riba,section details>p,section details>ul,section details>table{margin-top:14px}
 .abi summary{color:var(--vaik);font-size:15px;justify-content:start;text-decoration:underline}.abi summary::after{display:none}section details.abi>p{margin-top:0}
-.osad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.osad .nupp{padding:0 4px}
+.osad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.osad .nupp{padding:0 2px;font-size:15px}
 .seis{display:grid}.seis p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:9px 0;border-top:1px solid var(--joon)}.seis b{white-space:nowrap}.seis em{font-style:normal;font-size:15px;white-space:nowrap}
 .tapid{display:inline-flex;gap:4px;margin-right:8px}.tapid u{width:11px;height:11px;border-radius:50%;border:2px solid var(--vaik)}.tapid u.on{background:var(--ok);border-color:var(--ok)}
 .reas{border-top:1px solid var(--joon)}.reas summary{padding:8px 0}
