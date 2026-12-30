@@ -47,3 +47,12 @@ td:not(:first-child):not(:last-child){white-space:nowrap}td:first-child{overflow
 @media(max-width:345px){section{padding:14px}table{font-size:14px}td:not(:first-child){white-space:normal}td,th{padding:6px 3px}.garmin b{font-size:22px}}
 .reas-link{display:inline;min-height:0;padding:6px 0}
 .korvuti{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.korvuti p{margin:0}
+.rongad{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 10px}.rongas{align-content:start;background:none;border:0;padding:0;display:grid;justify-items:center;gap:2px}.rongas svg{width:100%;max-width:92px}.rongas circle{fill:none;stroke-width:8}.rongas svg text{fill:var(--ink);font-size:17px;font-weight:800}.rongas b{margin-top:4px}.rongas span{color:var(--vaik);font-size:15px;line-height:1.2}
+.sisu{display:grid;gap:12px;padding-bottom:12px}.reas.yks{padding:10px 0}section details.reas[open]{padding-bottom:12px}
+.kovad{display:grid;grid-template-columns:repeat(auto-fit,minmax(32px,1fr));gap:6px}.kovad .nupp{padding:0}
+.fv{display:grid;gap:6px}.kolm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kolm .nupp{padding:0 2px}
+.liigid summary{justify-content:start;gap:6px}.liigid summary::after{display:none}.liigid .muuda{text-decoration:underline;margin-left:auto}.liigid .rida{margin-top:8px}
+svg.tulbad{height:auto;aspect-ratio:340/150;touch-action:manipulation}svg.tulbad g{cursor:pointer}svg.tulbad .nyyd{fill:var(--ink);font-weight:800}
+.fd{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0}.fd i{width:13px;height:13px;border-radius:50%;border:2px solid var(--viga)}.fd i.jah{background:var(--ok);border-color:var(--ok)}.fd i.osa{border-color:var(--jalgi);background:linear-gradient(90deg,var(--jalgi) 50%,transparent 50%)}
+a.link{display:flex;align-items:center}.hinded td:last-child{white-space:nowrap}
+@media(max-width:345px){.rongas span{font-size:13px}.kolm .nupp{font-size:14px}}
