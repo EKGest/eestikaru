@@ -35,3 +35,4 @@ ol{margin:0;padding-left:22px;display:grid;gap:14px}ol .pea,ol .nupp{margin-top:
 .maas{color:var(--viga);font-weight:700}.otsus .pea{background:#0a0a0a;color:var(--ink)}
 .pilt img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:8px}
 svg.pj{height:auto;aspect-ratio:340/150}svg.pj text{font-size:11px}
+section details>h3,section details>.riba,section details>p,section details>ul,section details>table{margin-top:14px}
