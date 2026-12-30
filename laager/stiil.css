@@ -59,3 +59,6 @@ a.link{display:flex;align-items:center}.hinded td:last-child{white-space:nowrap}
 
 .nk summary>span:first-child{flex:1}.nkp{text-align:right;white-space:nowrap}.nkp em{font-style:normal;font-size:15px}
 .paevinfo p{margin:0}.paevinfo .link{display:block;text-align:left}
+.muutus{display:grid;gap:12px;margin-top:4px}.muutus s{display:block;font-size:15px;text-decoration-thickness:1px}.muutus li b{display:block}
+.kaks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk{display:grid;gap:10px;padding:12px 0;border-top:1px solid var(--joon)}
+header.in>div{min-width:min-content}header.in>svg{flex:0 1 46px;height:auto}
