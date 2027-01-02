@@ -20,6 +20,7 @@ function sammud(A,H,tase,E,onH){const S1=[],k=kell(),TT=omad(A).filter(x=>x.d===
   if(sp&&!mats)pane({t:t-.5,kell:nool(1),n:'Soojendus ja rutiin',l:'Sama mis matšil: soojendus, muusika, hingamine, üks mõte.',nupp:'<button class="pea" data-hyppa="vaim">Ava rutiin</button>',aegub:t+.25,valmis:te1});
   const r=Math.min(tase?lagi(i,tase):kavaRpe(i),10),f=VOITLUS.includes(l)&&esimene(A);
   pane({t,kell:nool(1),trenn:i,n:lnimi(i),l:[onKell(i)?'':i.t.replace(/,?\s*raskus .*/,''),tase&&LIHAS>=4&&l==='Jõud'?'umbes 80% kaaludest':`kuni ${r}/10`,f?`mõte: ${vaike(f)}`:''].filter(Boolean).join(', '),x:i.j,valmis:te1,nupp:l==='Jõud'?'<button class="pea" data-hyppa="joud">Ava harjutused</button>':''})});
+ for(const i of tase<3?A.kava.filter(i=>i.d===A.tana&&kavaLiik(i)==='Juhendasin'):[]){const t=algab(i);pane({t:t??(T.some(x=>kavaLiik(x.i)==='Jõud'&&/pärast eratrenni/.test(x.i.t))?11:15),kell:onKell(i)?1:0,n:i.n,l:i.t.replace(/^\d\d\.\d\d(–\d\d\.\d\d)?,?\s*/,''),x:i.j,tick:tid('eratrenn'+(t??'')),valmis:trennid(A).some(x=>x.d===A.tana&&x.liik==='Juhendasin'&&(t==null||Math.abs(minut(x.id)/60-t)<1))})}
  const viim=TT.length?TT[TT.length-1]:null,hind=hindamata(A).filter(x=>x.id.slice(0,10)===A.tana);
  for(const x of hind)pane({t:minut(x.id)/60+(x.min||60)/60,n:'Hinda trenn: '+e(x.nimi),l:'kolm vajutust',nupp:`<button class="pea" data-hinda="${e(x.id)}">Hinda</button>`});
  if(viim&&viim.min&&!mats){const lp=minut(viim.id)/60+viim.min/60;pane({t:lp+.1,n:'Söö pärast trenni',l:'30–40 g valku ja süsivesikuid juurde.',tick:tid('söök pärast'),aegub:lp+2.5})}

@@ -136,6 +136,8 @@ async function loeKokku(){const m=location.hash.match(/^#k=(?:([12])\.)?([\w-]{2
 addEventListener('hashchange',loeKokku);
 const uusKokku=()=>KOKKU?`<section class="teade"><h2>Lisa kokkulepped siia telefoni?</h2><p>${KOKKU.lepped.length} rida: testid, kaal, jõusaali lisa ja matšinädal. Vajuta ainult siis, kui link tuli sulle endale Claude'ilt.</p><button class="pea" data-kokkujah>Lisa</button><button class="link" data-kokkuei>Ära lisa</button></section>`:'';
 const joonPeale=(J,K)=>K?J.map(([d,k])=>[d,(K.joon.find(x=>x[0]===d)||[d,k])[1]]):J;
+/* Ühe päeva märkus kavas oleva trenni juurde, näiteks eratrenn, kus ise kaasa teed. */
+const markused=(L,R)=>{const M=R.filter(x=>x[0]==='märkus');return M.length?L.map(i=>{const m=M.find(x=>x[1]===i.d&&x[3]===i.n);return m?{...i,t:/ainult juhenda/.test(i.t)?i.t.replace(/ainult juhenda\S*/,m[4]):[i.t,m[4]].filter(Boolean).join(', '),j:m[5]}:i}):L};
 const kokkuKava=(L,K)=>K?L.map(i=>{const m=K.kava.find(x=>x[0]===i.d&&x[1]===i.n);return m?{...i,n:m[4]||i.n,t:m[2]||i.t,j:m[3]}:i}):L;
 
 document.addEventListener('input',x=>{if(x.target.id==='testv'&&TE)TE.v=x.target.value});
