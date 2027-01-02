@@ -69,3 +69,5 @@ li.lk{padding:0}.lkn{width:100%;display:grid;grid-template-columns:28px minmax(0
 svg.tempo{height:auto;aspect-ratio:340/46}.tapp{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}.tapp.viga{background:var(--viga)}.tapp.jalgi{background:var(--jalgi)}.reas em{font-style:normal;font-size:15px;font-weight:400}
 @media(max-width:345px){nav button{font-size:14px}.viis small{font-size:12px}}
 .ylal>.reas:first-child{border-top:0}
+.hing{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}.hing .ring{width:100px;height:100px;display:grid;place-items:center;border-radius:50%;border:4px solid var(--andm);font-size:30px;font-weight:800;transform:scale(.66);transition:transform 6s ease-in-out}.hing .ring.sisse{transform:scale(1);transition-duration:4s}.hing b{font-size:20px}.hing .nupp{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.hing .ring,.hing .ring.sisse{transform:scale(.9);transition:none}}

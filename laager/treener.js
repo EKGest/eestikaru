@@ -65,7 +65,7 @@ function ostuKast(A){const R=LR(A,'ost'),on=x=>onL(A,'ost|'+x[3]);if(!R.length||
 function matsiKava(A){const D=[...new Set(LR(A,'päev').map(x=>x[1]))].sort();if(!D.length)return '';const T=LR(A,'taastus');return `<section><h2>Matšinädala kava</h2><div>${D.map(d=>{const p=kaaluPiir(A,d),R=LN(A,'päev',d);return reas(paevPikk(d),`${p!=null?`hommikul kuni ${k1(p)} kg`:''}${p!=null&&R.length?', ':''}${e(R.slice(0,2).map(x=>vaike(x[3])+(x[4]?' '+x[4]:'')).join(', '))}`,`<ul>${R.map(x=>`<li><b>${e([x[3],x[4]].filter(Boolean).join(': '))}</b><span class="vaik">${e(x[5])}</span></li>`).join('')}</ul>${T.length&&T[0][1]===d?`<h3>Pärast kaalumist</h3><ul>${T.map(x=>`<li><b>${e(x[3]==='0 min'?'Kohe':/ min$/.test(x[3])?x[3]+' pärast':x[3])}: ${e(x[4])}</b><span class="vaik">${e(x[5])}</span></li>`).join('')}</ul>`:''}`)}).join('')}</div><p class="maas">${STOPP}</p></section>`}
 const tahtTana=A=>{const R=LR(A,'tähtaeg').filter(x=>x[1]===A.tana&&!/test/i.test(x[3]));return R.length?`<section><h2>Täna algab uus asi</h2><ul>${R.map(x=>`<li><b>${e(x[3])}</b><span class="vaik">${e(x[5])}</span></li>`).join('')}</ul></section>`:''};
 /* Kõik, mis kokkulepetest täna loeb, ühes järjekorras: matšinädal, testid, saun, ostud. */
-const leppedTana=(A,H,tase)=>matsKast(A,H)+tahtTana(A)+testTana(A,tase)+saunaKast(A,tase)+ostuKast(A);
+const leppedTana=(A,H,tase)=>matsKast(A,H)+(tase>=3?'':vaimTana(A))+tahtTana(A)+testTana(A,tase)+saunaKast(A,tase)+ostuKast(A);
 
 /* ---- peatrener: üks vaade kõigest. Värv tuleb ainult siis, kui täna on midagi teha. ---- */
 const faas=A=>{const x=LN(A,'faas')[0];if(!x)return '';const n=Math.floor(vahe(x[1],A.tana)/7)+1,k=Math.ceil((vahe(x[1],x[2])+1)/7);return `${e(x[3])}${/laager/i.test(x[3])?`, nädal ${n}/${k}`:''}`};
@@ -82,16 +82,51 @@ function treeneriRead(A){const o=[],r=(n,l,t='',x='')=>o.push({n,l,t,x}),h=A.hom
  if(mats)r('Toitumine',e(LN(A,'päev').slice(0,3).map(x=>vaike(x[3])+(x[4]?' '+x[4]:'')).join(', ')),'','<p>Täpne kava on Täna lehel. Kärpimist ise juurde ei tee.</p>');
  else if(!A.labi){const t=toit(A),P=t.P,n=t.t.length&&t.makro&&t.v>30&&new Date().getHours()>=18;r('Toitumine',n?`valku on täna puudu ${t.v} g`:`${P.kcal} kcal, valku ${P.valk} g, süsivesikuid vähemalt ${P.sv} g`,n?'jalgi':'',`<p>${P.mis}. Rasva umbes ${P.rasv} g. Kalorite kärbe tuleb rasvast.</p>${LN(A,'lisand').length?`<ul>${LN(A,'lisand').map(x=>`<li><b>${e(x[3])}: ${e(x[4])}</b><span class="vaik">${e(x[5])}</span></li>`).join('')}</ul>`:''}`)}
  const f=fookus(A);if(f.length)r('Taktika fookus',e(f.map(x=>vaike(x.n)).join('; ')),'',vaataFookust(f));
- const sp=K.some(i=>kavaLiik(i)==='Sparring')&&!omad(A).some(x=>x.d===A.tana&&x.liik==='Sparring');r('Vaimne rutiin',sp?'täna enne sparringut':'enne iga rasket sparringut',sp?'jalgi':'',`<p>${RUTIIN}</p>`);return o}
+ const sp=K.some(i=>kavaLiik(i)==='Sparring')&&!omad(A).some(x=>x.d===A.tana&&x.liik==='Sparring');r('Vaimne rutiin',sp?'täna enne sparringut':'enne iga rasket sparringut',sp?'jalgi':'',vaimSisu(A));return o}
 const RUTIIN='Sama soojendus ja hingamine, mis matšil: 4 s sisse, 6 s välja, 1–2 minutit. Siis on matšipäev tuttav.',PEAOHT='Peavalu, iiveldus, valgustundlikkus või segadus: trenn lõpeb kohe ja pead ei löö enne, kui arst lubab.';
 function treenerVaade(A){const R=treeneriRead(A),t=R.filter(x=>x.t),pun=t.some(x=>x.t==='viga'),f=faas(A),Z=LR(A,'tähtaeg').filter(x=>(x[2]||x[1])>=A.tana).sort((a,b)=>a[1]<b[1]?-1:1),sona={viga:'tegutse',jalgi:'vaata'};
  return `<section class="otsus t${pun?2:t.length?1:0}"><h2>${t.length?`Täna vajab tähelepanu: ${t.length}`:'Kõik on korras'}</h2><p>${t.length?t.map(x=>x.n.toLowerCase()).join(', ').replace(/^./,x=>x.toUpperCase())+'.':'Täna midagi eraldi teha ei ole.'}${f?` ${f}.`:''}</p></section>
-<section><div class="ylal">${R.map(x=>reas(`${x.t?`<i class="tapp ${x.t}" aria-hidden="true"></i>`:''}${x.n}${x.t?` <em class="${x.t==='viga'?'maas':'jalgi'}">${sona[x.t]}</em>`:''}`,x.l,x.x)).join('')}</div></section>${!A.lepped.length?'<section><p>Testid, matšinädal ja tähtajad ilmuvad siia, kui kokkulepped on tabelisse lisatud.</p></section>':''}${testKast(A)}${Z.length?`<section><h2>Mis tulemas</h2><div>${Z.slice(0,4).map(tahtRida).join('')}</div>${Z.length>4?`<details><summary>Kõik tähtajad</summary><div>${Z.slice(4).map(tahtRida).join('')}</div></details>`:''}</section>`:''}${A.labi?'':matsiKava(A)}`}
+<section><div class="ylal">${R.map(x=>reas(`${x.t?`<i class="tapp ${x.t}" aria-hidden="true"></i>`:''}${x.n}${x.t?` <em class="${x.t==='viga'?'maas':'jalgi'}">${sona[x.t]}</em>`:''}`,x.l,x.x)).join('')}</div></section>${!A.lepped.length?'<section><p>Testid, matšinädal ja tähtajad ilmuvad siia, kui kokkulepped on tabelisse lisatud.</p></section>':''}${vaimKast(A)}${testKast(A)}${Z.length?`<section><h2>Mis tulemas</h2><div>${Z.slice(0,4).map(tahtRida).join('')}</div>${Z.length>4?`<details><summary>Kõik tähtajad</summary><div>${Z.slice(4).map(tahtRida).join('')}</div></details>`:''}</section>`:''}${A.labi?'':matsiKava(A)}`}
 const tahtRida=x=>reas(`${vahemik(x[1],x[2])} ${e(x[3])}`,e(x[5]));
+
+/* ---- vaimne osa: hingamine, sama rutiin enne sparringut ja matši, närv numbrina, matši läbimõtlemine ---- */
+let HING=null;
+const hingLopp=()=>{if(HING){clearInterval(HING.t);HING=null}};
+/* 4 s sisse, 6 s välja, 12 korda ehk 2 minutit. */
+function hingAlgus(b){if(HING){hingLopp();joonista();return}const k=b.closest('.hing'),a=Date.now();b.textContent='Lõpeta';const samm=()=>{const s=Math.floor((Date.now()-a)/1000),m=s%10,sisse=m<4,u=k.querySelector('.ring');if(s>=120||!k.isConnected){hingLopp();if(k.isConnected){k.querySelector('b').textContent='Valmis';k.querySelector('p').textContent='Kaks minutit tehtud.';b.textContent='Uuesti';u.classList.remove('sisse')}return}
+ k.querySelector('b').textContent=sisse?'Sisse':'Välja';k.querySelector('.ring span').textContent=sisse?4-m:10-m;k.querySelector('p').textContent=`Hingamine ${Math.floor(s/10)+1} / 12`;u.classList.toggle('sisse',sisse)};HING={t:setInterval(samm,250)};samm()}
+const hingKast='<div class="hing"><div class="ring" aria-hidden="true"><span>4</span></div><div><b>Hingamine</b><p class="vaik">4 s ninast sisse, 6 s suust välja, 2 minutit.</p><button class="nupp" data-hing>Alusta</button></div></div>';
+const NARV=['rahulik','erk','paras','närvis','väga närvis'];
+const narvRead=A=>Object.keys(A.lisad).filter(k=>/^tehtud\|\d{4}-\d\d-\d\d\|närv$/.test(k)&&+A.lisad[k]).map(k=>{const d=k.slice(7,17),x=omad(A).filter(y=>y.d===d&&y.liik==='Sparring').pop();return {d,n:+A.lisad[k],x}}).sort((a,b)=>a.d<b.d?-1:1);
+const esimene=A=>{const f=fookus(A)[0];return f?f.n:''};
+const RUTIINID=A=>[['soojendus','Sama soojendus','8–10 minutit, alati samas järjekorras.'],['muusika','Sama muusika','Laul, mida kuulad ka enne matši.'],['hingamine','Hingamine','4 s sisse, 6 s välja, 2 minutit.'],['mõte','Üks mõte kaasa',esimene(A)?`Täna: ${vaike(esimene(A))}.`:'Vali üks asi, mitte viis.']];
+const KUJUTLUS=A=>['Sissekäik: muusika, tuled, rahvas. Hingad 4 sisse, 6 välja.','Esimene minut: liigud, hoiad keskust, tempo umbes 80%.',...fookus(A).slice(0,2).map(f=>`${f.n}: näed, kuidas see sul välja tuleb.`),'Halb hetk: saad löögi või jääd alla. Hingad, kaitsed ja lähed plaani juurde tagasi.','Viimane raund: oled väsinud ja lähed ikka edasi. Käsi tõuseb.'];
+const kujutlus=A=>reas('Matš peas läbi, 5 minutit','silmad kinni, oma silmade läbi',`<ol>${KUJUTLUS(A).map(x=>`<li>${e(x)}</li>`).join('')}</ol>`);
+/* Sparringu- ja matšipäeval rutiin linnukestega, matšinädalal hingamine ja läbimõtlemine. */
+function vaimTana(A){const mats=LR(A,'eesmärk').some(x=>/^matš/i.test(x[3])&&x[1]===A.tana),sp=A.kava.some(i=>i.d===A.tana&&kavaLiik(i)==='Sparring'),teht=omad(A).some(x=>x.d===A.tana&&x.liik==='Sparring');if(lukusPea(A)||!(mats||sp&&!teht||onMats(A)))return '';const n=+lisa(A,`tehtud|${A.tana}|närv`);
+ return `<section><h2>${mats?'Enne matši':sp?'Enne sparringut':'Pea matšiks valmis'}</h2>${mats||sp?`<ul>${RUTIINID(A).map(([k,p,l])=>linnuke(A,`tehtud|${A.tana}|rutiin ${k}`,p,l)).join('')}</ul>`:''}${hingKast}${mats||sp?`<h3>Kui närvis sa oled?</h3><div class="viis" role="group" aria-label="Närv">${NARV.map((t,i)=>`<button data-narv="${i+1}" aria-pressed="${n===i+1}">${i+1}<small>${t}</small></button>`).join('')}</div>${n>=4?'<p>Närv on normaalne, keha läheb käima. Tee hingamine läbi ja alusta esimest raundi 80% peal.</p>':''}`:''}${onMats(A)?`<div>${kujutlus(A)}</div>`:''}</section>`}
+function narvJutt(A){const R=narvRead(A);if(!R.length)return '<p class="vaik">Enne sparringut küsin, kui närvis sa oled. Mõne korra järel näed, millise tundega sul kõige paremini läheb.</p>';
+ return `<h3>Närv ja sparring</h3><table><tr><th>Päev</th><th>Närv</th><th>Raskus</th><th>Fookus välja</th></tr>${R.slice(-8).map(({d,n,x})=>{const f=x&&x.h&&x.h.fookus||[];return `<tr><td>${lyh(d)}</td><td>${n}/5</td><td>${x&&x.rpe!=null?x.rpe+'/10':'–'}</td><td>${f.length?`${f.filter(y=>y[1]==='Jah').length}/${f.length}`:'–'}</td></tr>`}).join('')}</table>`}
+const vaimSisu=A=>`<p>${RUTIIN} Hingamine, matši läbimõtlemine ja närvi tabel on allpool osas Vaimne.</p>`;
+const vaimKast=A=>A.labi?'':`<section><h2>Vaimne</h2>${hingKast}<div>${kujutlus(A)}${reas('Rutiin enne iga rasket sparringut','sama, mis matšil',`<ol>${RUTIINID(A).map(([,p,l])=>`<li><b>${p}.</b> ${e(l)}</li>`).join('')}</ol>`)}</div>${narvJutt(A)}</section>`;
+
+/* ---- kokkulepped isikliku lingiga: #k=... jääb telefoni, kuni tabel annab enda omad ---- */
+let KOKKU=null;
+const KPV=/^\d{4}-\d\d-\d\d$/,tekst=x=>typeof x==='string'&&x.length<400;
+function korrasKokku(k){return k&&Array.isArray(k.lepped)&&k.lepped.length<400&&k.lepped.every(r=>Array.isArray(r)&&r.length===6&&r.every(tekst)&&[r[1],r[2]].every(d=>d===''||KPV.test(d)))&&Array.isArray(k.joon)&&k.joon.every(r=>KPV.test(r[0])&&typeof r[1]==='number')&&Array.isArray(k.kava)&&k.kava.every(r=>KPV.test(r[0])&&r.length===4&&r.every(tekst))}
+async function loeKokku(){const m=location.hash.match(/^#k=([\w-]{20,20000})$/);if(!m)return;history.replaceState(null,'',location.pathname);try{const b=Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),k=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());if(!korrasKokku(k))throw 0;if(!S.v)teade='Ava enne selles brauseris äpp oma isikliku lingiga, siis vajuta kokkulepete linki uuesti.';else KOKKU={lepped:k.lepped,joon:k.joon,kava:k.kava}}catch{teade='Kokkulepete link on vigane. Kopeeri see uuesti tervikuna.'}joonista();scrollTo(0,0)}
+addEventListener('hashchange',loeKokku);
+const uusKokku=()=>KOKKU?`<section class="teade"><h2>Lisa kokkulepped siia telefoni?</h2><p>${KOKKU.lepped.length} rida: testid, kaal, jõusaali lisa ja matšinädal. Vajuta ainult siis, kui link tuli sulle endale Claude'ilt.</p><button class="pea" data-kokkujah>Lisa</button><button class="link" data-kokkuei>Ära lisa</button></section>`:'';
+const joonPeale=(J,K)=>K?J.map(([d,k])=>[d,(K.joon.find(x=>x[0]===d)||[d,k])[1]]):J;
+const kokkuKava=(L,K)=>K?L.map(i=>{const m=K.kava.find(x=>x[0]===i.d&&x[1]===i.n);return m?{...i,t:m[2]||i.t,j:m[3]}:i}):L;
 
 document.addEventListener('input',x=>{if(x.target.id==='testv'&&TE)TE.v=x.target.value});
 document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b||!S.seis)return;const d=b.dataset,y=scrollY;let fookusele='';
  if('linnuke' in d){const A=andmed();saadaLisa(d.linnuke,onL(A,d.linnuke)?'':1);fookusele=`[data-linnuke="${CSS.escape(d.linnuke)}"]`}
+ else if('hing' in d){hingAlgus(b);return}
+ else if('narv' in d){const A=andmed(),id='tehtud|'+A.tana+'|närv';saadaLisa(id,+lisa(A,id)===+d.narv?'':+d.narv)}
+ else if('kokkujah' in d){S.kokku=KOKKU;KOKKU=null;hoia();vaade='treener';teade='';joonista();scrollTo(0,0);return}
+ else if('kokkuei' in d)KOKKU=null;
  else if('kaalutud' in d){const n=new Date();saadaLisa(d.kaalutud,p2(n.getHours())+':'+p2(n.getMinutes()))}
  else if('test' in d){const v=andmed().lisad[d.test];TE={id:d.test,v:v===''||v==null?'':testArv(+v)};fookusele='#testv'}
  else if('testloobu' in d)TE=null;

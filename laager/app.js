@@ -5,9 +5,9 @@ const TOIDUD=[{n:'150 g küpsetatud kanafileed',v:46,k:250},{n:'400 g maitsestam
 const $=q=>document.querySelector(q),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),k1=n=>n.toFixed(1).replace('.',','),VOTI='laager-1';
 const p2=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,tana=()=>iso(new Date()),edasi=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10),vahe=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),lyh=d=>+d.slice(8)+'.'+d.slice(5,7);
 const kesk=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
-let S={v:'',seis:null,jrk:[],lisad:{}};try{S={...S,...JSON.parse(localStorage.getItem(VOTI)||'{}')}}catch{}
+let S={v:'',seis:null,jrk:[],lisad:{},kokku:null};try{S={...S,...JSON.parse(localStorage.getItem(VOTI)||'{}')}}catch{}
 const hoia=()=>{try{localStorage.setItem(VOTI,JSON.stringify(S))}catch{}};
-{const m=location.hash.match(/^#v=([0-9a-f]{40})$/);if(m){if(m[1]!==S.v)S={v:m[1],seis:null,jrk:[],lisad:{}};hoia();history.replaceState(null,'',location.pathname)}}
+{const m=location.hash.match(/^#v=([0-9a-f]{40})$/);if(m){if(m[1]!==S.v)S={...S,v:m[1],seis:null,jrk:[],lisad:{}};hoia();history.replaceState(null,'',location.pathname)}}
 let vaade='tana',M=null,T=null,muuda='',viga='',teade='',laeb=false,paigaldus=null,siinPush=true,hiljem='',osa='trenn',tagasi='';
 /* Lehe värskendamine jätab samasse kohta. Uus päev ja uuesti avatud äpp algavad esilehelt. */
 const ASUKOHT='laager-koht';let algKerimine=0;try{const [d,v,o,y]=JSON.parse(sessionStorage.getItem(ASUKOHT)||'[]');if(d===tana()&&['tana','treener','sook','areng'].includes(v)){vaade=v;if(['trenn','kardio','joud','keha'].includes(o))osa=o;algKerimine=+y||0}}catch{}
@@ -27,7 +27,7 @@ function andmed(){const s=S.seis,h=[...s.hommikud],r=[...s.hinnangud],mu=[...s.m
  h.sort((a,b)=>a.d<b.d?-1:1);const lopp=s.joon.length?s.joon[s.joon.length-1][0]:'',labi=!!s.kavaLopp&&tana()>s.kavaLopp;
  /* Keskmine ja tipp otse Garmini failist, intervals.icu näit on paar lööki erinev. */
  const garmin={...s.garmin,trennid:s.garmin.trennid.map(t=>{const p=(s.pulss||[]).find(y=>y.id===t.id);if(!p)return t;let gk=null;try{gk=Math.round(JSON.parse(p.z||'{}').k)||null}catch{}return p.k&&p.t?{...t,gk,pulss:p.k,max:p.t}:{...t,gk}})};
- const A={...s,lepped:s.lepped||[],lisad,kava:kavaPeale(s.kava,um),umber:um,seisUmber:!!s.umber,garmin,muudatused:mu,hommikud:h.map(x=>({...x,lihas:+lisad['lihas|'+x.d]||0})),hinnangud:r,pea,labi,vait:labi||!!lopp&&tana()>=lopp,sparring:s.sparring||null,joud:s.joud||[],joukava:s.joukava||[],joukavad:s.joukavad||[],pildid:s.pildid||[],pulss:s.pulss||[],tana:tana(),oo:s.garmin.paevad.find(x=>x.d===tana())||{},eile:s.garmin.paevad.find(x=>x.d===edasi(tana(),-1))||{}},hm=A.hommikud.find(x=>x.d===A.tana);
+ const KO=s.lepped&&s.lepped.length?null:S.kokku,A={...s,lepped:KO?KO.lepped:s.lepped||[],lisad,joon:joonPeale(s.joon,KO),kava:kavaPeale(kokkuKava(s.kava,KO),um),umber:um,seisUmber:!!s.umber,garmin,muudatused:mu,hommikud:h.map(x=>({...x,lihas:+lisad['lihas|'+x.d]||0})),hinnangud:r,pea,labi,vait:labi||!!lopp&&tana()>=lopp,sparring:s.sparring||null,joud:s.joud||[],joukava:s.joukava||[],joukavad:s.joukavad||[],pildid:s.pildid||[],pulss:s.pulss||[],tana:tana(),oo:s.garmin.paevad.find(x=>x.d===tana())||{},eile:s.garmin.paevad.find(x=>x.d===edasi(tana(),-1))||{}},hm=A.hommikud.find(x=>x.d===A.tana);
  LIHAS=hm?hm.lihas:0;OHTU=!A.vait&&margiTase(A,hm).ohtu;return A}
 const minut=id=>+id.slice(11,13)*60+ +id.slice(14,16);
 /* Käsitsi kirja pandud trenn (nimi "Trenn") loetakse sama päeva Garmini trenni hinnanguks, kui see tehti kuni 5 tundi pärast algust. */
@@ -46,7 +46,7 @@ function trennid(A){const o=A.garmin.trennid.filter(onTrenn).map(t=>{const h=hin
 const omad=A=>trennid(A).filter(x=>x.liik!=='Juhendasin'),oliRaske=x=>paris(x)>=8,taastusHea=t=>Math.round(t)>=25,raskeKardio=x=>x.rpe!=null?x.rpe>=7:x.pulss>=149;
 const kavaRaskus=i=>{const m=/raskus (\d+)(?:–(\d+))?/.exec(i.t);return m?[+m[1],+(m[2]||m[1])]:[0,0]},raskeKava=i=>!!i.r||kavaRaskus(i)[0]>=8;
 const nadal=d=>edasi(d,-((new Date(d+'T12:00:00Z').getUTCDay()+6)%7));
-const pooleli=()=>!!ERA||!!TE||vaade==='tana'&&((M&&(M.tunne||M.lihas||M.kaal!=null||M.valu||M.haige))||(T&&(T.rpe||T.keha||T.p)));
+const pooleli=()=>!!ERA||!!TE||!!HING||vaade==='tana'&&((M&&(M.tunne||M.lihas||M.kaal!=null||M.valu||M.haige))||(T&&(T.rpe||T.keha||T.p)));
 
 /* ---- reeglid: piirid tulevad tabelist ---- */
 function otsus(m,A){const lukus=A.pea&&A.pea.tase===0;
@@ -130,7 +130,7 @@ function juhis(A,d,E){if(E&&E.tase&&!d.tase)d={...d,tase:E.tase};const jaetud=E&
  else if(valmis){if(!teht.some(x=>saabTagasisidet(A,x)))o.push(['Trenn','Tänane trenn on tehtud. Rohkem täna juurde ei tee.'])}
  else if(!oma.length)o.push(['Trenn',K.length?'Ise täna ei treeni, juhendades kaasa ei tee.':'Puhkepäev. Jaluta pool tundi, venita, söö korralikult.']);
  else{const m=Math.max(...oma.map(i=>kavaRaskus(i)[1]||(raskeKava(i)?9:0)));o.push(['Tempo',d.tase?`Kõige rohkem ${Math.max(...oma.map(i=>lagi(i,d.tase)))}/10.${d.tase===2?' Pead kogu aeg täislausetega rääkida saama.':''}`:m?`Kava järgi, kuni ${m}/10.`:'Kava järgi.'])}
- if(!valmis&&oma.some(i=>kavaLiik(i)==='Sparring'))o.push(['Enne sparringut',RUTIIN],['Pea',PEAOHT]);
+ if(!valmis&&oma.some(i=>kavaLiik(i)==='Sparring'))o.push(['Pea',PEAOHT]);
  const kt=kardioTana(A,d.tase,jaetud);if(kt)o.push(['Kardio',kt]);
  const j=valmis?null:oma.map(algab).filter(x=>x!=null&&x>k).sort((a,b)=>a-b)[0];
  if(teht.length&&!j)o.push(['Söök',`Pärast trenni 30–40 g valku ja süsivesikuid juurde. Päeva siht on ${P.sv} g süsivesikuid.${valmis?puuduSook(A):''}`]);
@@ -303,7 +303,7 @@ function joonista(){$('#pealk').textContent=vaade==='tana'?(new Date().getHours(
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===vaade?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('nav').hidden=!S.v;hoiaKoht();
  if(!S.v)$('#vaade').innerHTML='<section><h2>Ava äpp oma isikliku lingiga</h2><p>Link on sinu Google\'i tabelis lehel "Minu link". Selle lingita ei ole siin midagi näha.</p></section>';
  else if(!S.seis)$('#vaade').innerHTML=viga?'':'<section><p>Laen andmeid. Esimene kord võtab mõne sekundi.</p></section>';
- else{const A=andmed();$('#vaade').innerHTML=(paigaldus?'<section class="teade"><p>Pane äpp telefoni avaekraanile, siis avaneb see ühe vajutusega.</p><button class="pea" data-paigalda>Paigalda</button></section>':'')+{tana:tanaVaade,treener:treenerVaade,sook:sookVaade,areng:arengVaade}[vaade](A);if(vaade==='areng'&&osa==='keha'){const R=read(A);graafik('gkaal',R,'kaal');graafik('guni',R,'uni',A.piir.uni)}}
+ else{const A=andmed();$('#vaade').innerHTML=uusKokku()+(paigaldus?'<section class="teade"><p>Pane äpp telefoni avaekraanile, siis avaneb see ühe vajutusega.</p><button class="pea" data-paigalda>Paigalda</button></section>':'')+{tana:tanaVaade,treener:treenerVaade,sook:sookVaade,areng:arengVaade}[vaade](A);if(vaade==='areng'&&osa==='keha'){const R=read(A);graafik('gkaal',R,'kaal');graafik('guni',R,'uni',A.piir.uni)}}
  olek()}
 
 /* ---- sisestus ---- */
@@ -313,7 +313,7 @@ document.addEventListener('input',x=>{if(x.target.id==='kg'){M.kaal=x.target.val
 /* Nupp on alati puudutatav: kui midagi on valimata, viib see puuduva valiku juurde. */
 function puuduVali(b,mis,jutt){b.textContent=jutt;const n=$(`#vaade [data-${mis}]`),g=n.parentElement;document.querySelectorAll('.vaja').forEach(x=>x.classList.remove('vaja'));g.classList.add('vaja');g.scrollIntoView({block:'center'});n.focus({preventScroll:true})}
 document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,y=scrollY;let yles=0;
- if('v' in d){ERA=TE=null;tagasi='';vaade=d.v;if(d.o)osa=d.o;muuda='';M=T=null;yles=1}else if('tunne' in d)M.tunne=+d.tunne;else if('lihas' in d)M.lihas=+d.lihas;
+ if('v' in d){ERA=TE=null;hingLopp();tagasi='';vaade=d.v;if(d.o)osa=d.o;muuda='';M=T=null;yles=1}else if('tunne' in d)M.tunne=+d.tunne;else if('lihas' in d)M.lihas=+d.lihas;
  else if('kg' in d){if(!loeKg())return;const v=M.kaal==null?kgArv():M.kaal;if(!(v>0)){$('#kg').focus();return}M.kaal=Math.round((v+ +d.kg)*10)/10;M.kysi=false}
  else if('sama' in d)M.kaal=kgArv();else if('valu' in d){M.valu=!M.valu;if(!M.valu)M.kohad=[]}else if('haige' in d)M.haige=!M.haige;else if('mk' in d)M.kohad=lyl(M.kohad,d.mk);
  else if('rpe' in d)T.rpe=+d.rpe;else if('liik' in d){T.liik=T.liik===d.liik?'':d.liik;T.p=1}else if('osa' in d){osa=d.osa;yles=1}else if('hiljem' in d){hiljem=d.hiljem;T=null;yles=1}
@@ -341,4 +341,4 @@ addEventListener('beforeinstallprompt',x=>{x.preventDefault();paigaldus=x;if(S.v
 addEventListener('online',synk);/* Lahtine äpp küsib ise uut iga 2 minuti tagant. */setInterval(()=>{if(!document.hidden&&!pooleli())synk()},120000);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(paevSeis!==tana()){paevSeis=tana();M=T=null;muuda='';vaade='tana';joonista()}synk()});
 let laius=innerWidth;addEventListener('resize',()=>{if(innerWidth!==laius){laius=innerWidth;if(vaade==='areng')joonista()}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(r=>r.pushManager?.getSubscription()).then(s=>{siinPush=!!s&&Notification.permission==='granted';if(S.seis&&!pooleli())joonista()}).catch(()=>{})}
-joonista();if(algKerimine)scrollTo(0,algKerimine);synk();
+joonista();loeKokku();if(algKerimine)scrollTo(0,algKerimine);synk();
