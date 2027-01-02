@@ -298,7 +298,7 @@ function graafik(id,R,k,piir){const g=$('#'+id);if(!g)return;const uni=k==='uni'
 const olekuTekst=()=>viga==='levi'?(S.jrk.length?'Ühendust ei ole. Sinu kirje on telefonis alles ja läheb ise teele, kui levi tagasi on.':'Ühendust ei ole, näitan viimati saadud andmeid.'):viga==='tabel'?(S.jrk.length?'Tabel ei võtnud kirjet praegu vastu. See on telefonis alles ja proovin hiljem uuesti.':'Tabel ei vasta praegu korralikult, näitan viimati saadud andmeid.'):viga==='voti'?'See link enam ei kehti. Ava äpp uuesti oma tabeli lehelt "Minu link".':teade;
 function olek(){let b=$('#olek');const t=olekuTekst();if(!t){b&&b.remove();return}if(!b){b=document.createElement('section');b.id='olek';b.className='teade';b.setAttribute('role','status');$('#vaade').prepend(b)}b.innerHTML=`<p>${e(t)}</p>`}
 let paevSeis=tana();
-function joonista(){const det=detSeis();$('#pealk').textContent=vaade==='tana'?(new Date().getHours()<11?'Tere hommikust':'Täna'):{treener:'Peatreener',sook:'Söök',areng:'Areng'}[vaade];
+function joonista(){const det=detSeis();$('#pealk').textContent=vaade==='tana'?(new Date().getHours()<11?'Tere hommikust':'Täna'):{treener:'Treener',sook:'Söök',areng:'Areng'}[vaade];
  $('#kuup').textContent=new Intl.DateTimeFormat('et-EE',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===vaade?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('nav').hidden=!S.v;hoiaKoht();
  if(!S.v)$('#vaade').innerHTML='<section><h2>Ava äpp oma isikliku lingiga</h2><p>Link on sinu Google\'i tabelis lehel "Minu link". Selle lingita ei ole siin midagi näha.</p></section>';
