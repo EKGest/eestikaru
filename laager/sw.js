@@ -1,5 +1,5 @@
 // Äpi failid on telefonis olemas ka levita. Andmeid siia ei salvestata.
-const NIMI = 'laager-27', FAILID = ['./', 'index.html', 'app.js', 'trenn.js', 'muutus.js', 'kardio.js', 'ymber.js', 'treener.js', 'seaded.js', 'stiil.css', 'archivo.woff2', 'manifest.webmanifest', 'ikoon-192.png'];
+const NIMI = 'laager-28', FAILID = ['./', 'index.html', 'app.js', 'trenn.js', 'muutus.js', 'kardio.js', 'ymber.js', 'treener.js', 'samm.js', 'seaded.js', 'stiil.css', 'archivo.woff2', 'manifest.webmanifest', 'ikoon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID.map(x => new Request(x, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('laager-') && x !== NIMI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 let aeglane = 0; // kuni selle ajani võetakse failid kohe telefonist, muidu ootaks iga fail eraldi 3 sekundit
@@ -14,5 +14,12 @@ self.addEventListener('fetch', e => {
 });
 // Teade tuleb ilma sisuta, tekst valitakse kella järgi: hommik, pühapäeva kokkuvõte (kell 18-20) või hindamata trenn.
 const teade = d => d.getHours() < 14 ? 'Kuidas enesetunne on? Pane hommik kirja.' : d.getDay() === 0 && d.getHours() < 20 ? 'Nädala kokkuvõte on valmis.' : 'Kuidas tänane trenn oli? Hinda ära.';
-self.addEventListener('push', e => e.waitUntil(self.registration.showNotification('Päevalogi', {body: teade(new Date()), icon: 'ikoon-192.png', tag: 'paev'})));
+// Äpp jätab telefoni nimekirja, mis kellaajal mida öelda. Kui sobivat rida ei ole, jääb üldine lause.
+const p2 = n => String(n).padStart(2, '0');
+async function vali() {
+  const n = new Date(), d = `${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}`, k = p2(n.getHours()) + ':' + p2(n.getMinutes());
+  try { const c = await caches.open('teated-1'), v = await c.match('/teated'), x = v && (await v.json()).find(y => y.d === d && y.a <= k && k <= y.l); if (x) return [x.t, x.b]; } catch {}
+  return ['Päevalogi', n.getHours() > 10 && n.getHours() < 19 ? 'Vaata, mis täna järgmisena tuleb.' : teade(n)];
+}
+self.addEventListener('push', e => e.waitUntil(vali().then(([t, b]) => self.registration.showNotification(t, {body: b, icon: 'ikoon-192.png', badge: 'ikoon-192.png', tag: 'paev', renotify: true, vibrate: [120, 60, 120]}))));
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({type: 'window'}).then(a => { const k = a.find(x => x.url.startsWith(self.registration.scope)); return k ? k.focus() : self.clients.openWindow('./'); })); });
