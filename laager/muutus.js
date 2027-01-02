@@ -20,9 +20,11 @@ function margiTase(A,m){const M=margid(A,A.tana,m),k=M.reduce((s,x)=>s+x.k,0),ei
 /* Kui raskelt kavas trenni teha: sama number läheb ettepanekusse, kava juurde ja päeva juhisesse. */
 const lagi=(i,tase)=>{const r=kavaRpe(i);return tase>=2?Math.min(r,5):tase===1?Math.min(r,onRaskeKK(i)?5:Math.max(5,r-2),LIHAS>=4?6:10):r};
 const TAHTIS=i=>{const l=kavaLiik(i);return i.v||i.o?0:l==='Sparring'?5:l==='Jõud'?4:l==='Kardio'?(kavaRpe(i)>=7?3:1):2};
-const mitteLisa=(A,d)=>!!A.kavaLopp&&d>=edasi(A.kavaLopp,-13);
+const mitteLisa=(A,d)=>{const m=LR(A,'tsükkel').find(x=>/maha/i.test(x[3]));return !!A.kavaLopp&&d>=(m?m[1]:edasi(A.kavaLopp,-13))};
+/* Kui tsükkel ise läheb raskemaks, ei ole nädala tõus üllatus: võrreldakse sellega, kui palju kava pidi tõusma. */
+function kavaTous(A){const s=n=>koormusPaevad(A,edasi(nadal(A.tana),-7*n)).reduce((a,x)=>a+x.k,0),V=[1,2,3,4].map(s).filter(x=>x);return V.length<3?1:Math.max(1,Math.min(1.25,s(0)/kesk(V)))}
 /* Prognoos: mis on tehtud pluss mis on veel kavas, võrreldes nelja eelmise nädala keskmisega. Võrreldakse ainult siis, kui eelmised nädalad on kasutaja enda hinnanguga: pulsi järgi pakutud raskus tuleb madalam ja nädal paistaks siis alati liiga raske. */
-function nadalaOotus(A){const M=nadal(A.tana),P=koormusPaevad(A,M),n=P.reduce((s,x)=>s+(x.d<A.tana?x.t:Math.max(x.t,x.k)),0),V=[1,2,3,4].map(i=>koormusPaevad(A,edasi(M,-7*i))).filter(p=>{const T=p.flatMap(x=>x.T).filter(x=>x.seos!=='soojendus'&&x.seos!=='lopp');return T.length>=3&&T.filter(x=>x.rpe!=null).length>=T.length*.7}).map(p=>p.reduce((s,x)=>s+x.t,0)),v=V.length>=3?kesk(V):null;return {n,v,suhe:v?n/v:null}}
+function nadalaOotus(A){const M=nadal(A.tana),P=koormusPaevad(A,M),n=P.reduce((s,x)=>s+(x.d<A.tana?x.t:Math.max(x.t,x.k)),0),V=[1,2,3,4].map(i=>koormusPaevad(A,edasi(M,-7*i))).filter(p=>{const T=p.flatMap(x=>x.T).filter(x=>x.seos!=='soojendus'&&x.seos!=='lopp');return T.length>=3&&T.filter(x=>x.rpe!=null).length>=T.length*.7}).map(p=>p.reduce((s,x)=>s+x.t,0)),v=V.length>=3?kesk(V):null;return {n,v,suhe:v?n/v/kavaTous(A):null}}
 function paeviJarjest(A){const X=omad(A).filter(x=>x.seos!=='soojendus');let n=0;while(X.some(x=>x.d===edasi(A.tana,-1-n)))n++;return n}
 const rida=(i,uus)=>[[i.n,i.t].filter(Boolean).join(', '),uus];
 function ettepanek(A,m,d){if(A.vait||A.labi||d.tase>=3||A.pea&&A.pea.tase<2||kavaTehtud(A))return null;

@@ -1,5 +1,5 @@
 // Äpi failid on telefonis olemas ka levita. Andmeid siia ei salvestata.
-const NIMI = 'laager-28', FAILID = ['./', 'index.html', 'app.js', 'trenn.js', 'muutus.js', 'kardio.js', 'ymber.js', 'treener.js', 'samm.js', 'seaded.js', 'stiil.css', 'archivo.woff2', 'manifest.webmanifest', 'ikoon-192.png'];
+const NIMI = 'laager-29', FAILID = ['./', 'index.html', 'app.js', 'trenn.js', 'muutus.js', 'kardio.js', 'ymber.js', 'treener.js', 'samm.js', 'seaded.js', 'stiil.css', 'archivo.woff2', 'manifest.webmanifest', 'ikoon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NIMI).then(c => c.addAll(FAILID.map(x => new Request(x, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('laager-') && x !== NIMI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 let aeglane = 0; // kuni selle ajani võetakse failid kohe telefonist, muidu ootaks iga fail eraldi 3 sekundit
