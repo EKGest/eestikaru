@@ -10,14 +10,15 @@ function margid(A,d,m){const g=x=>A.garmin.paevad.find(y=>y.d===x)||{},o=g(d),{p
  /* Kaks lühikest ööd loevad kaheks märgiks. Kui lühikesi öid on rohkem järjest, ei tehta igast päevast kerget päeva, vaid võetakse hoog maha. */
  let oid=0;while(oid<7&&(x=>x!=null&&x<piir.uni)(g(edasi(d,-oid)).uni))oid++;
  if(oid)R.push({id:oid>2?'unirida':'uni',k:oid===2?2:1,t:oid>2?`${oid===7?'Vähemalt 7':oid} ööd järjest alla ${k1(piir.uni)} tunni und. Uni annab praegu rohkem kui lisatrenn.`:oid===2?`Kaks ööd järjest alla ${k1(piir.uni)} tunni und.`:'Öö jäi lühikeseks.'});
- if(o.hrv!=null&&o.hrv<piir.hrv)R.push({id:'hrv',k:1,t:`HRV on ${o.hrv}, alla ${piir.hrv}.`});else if(o.hrv!=null&&hrvMadal(A,d))R.push({id:'hrv',k:1,t:'HRV on sel nädalal sinu tavalisest madalam.'});
- if(m&&m.tunne&&m.tunne<=2)R.push({id:'tunne',k:1,t:'Enesetunne on '+TUNNE[m.tunne-1]+'.'});return R}
+ /* Üks madal öö ei hoiata, loeb 7 päeva keskmine. */
+ const hv=A.garmin.paevad.filter(x=>x.d>edasi(d,-7)&&x.d<=d&&x.hrv>0).map(x=>x.hrv),hk=hv.length>=3?kesk(hv):null;if(hk!=null&&hk<piir.hrv)R.push({id:'hrv',k:1,t:`HRV 7 päeva keskmine on ${k1(hk)}, alla ${piir.hrv}.`});else if(hk!=null&&hrvMadal(A,d))R.push({id:'hrv',k:1,t:'HRV on sel nädalal sinu tavalisest madalam.'});
+ if(m&&m.tunne&&m.tunne<=2)R.push({id:'tunne',k:1,t:'Enesetunne on '+TUNNE[m.tunne-1]+'.'});if(m&&m.lihas>=4)R.push({id:'lihas',k:1,t:`Lihasvalu on ${m.lihas}/5.`});return R}
 /* Üks kella märk hea tunde juures kava ei muuda. Halb tunne või kõrge puhkepulss võtab hoogu maha, kaks märki teevad päeva kergeks. */
-const HOOG=['tunne','rhr','unirida'];
+const HOOG=['tunne','rhr','unirida','lihas'];
 function margiTase(A,m){const M=margid(A,A.tana,m),k=M.reduce((s,x)=>s+x.k,0),eile=margid(A,edasi(A.tana,-1),A.hommikud.find(x=>x.d===edasi(A.tana,-1)));
- return {M,tase:k>=2?2:M.some(x=>HOOG.includes(x.id))?1:0,jalgi:k===1&&!M.some(x=>HOOG.includes(x.id)),puhka:M.length>=3||M.length>=2&&eile.length>=2}}
+ return {M,ohtu:M.some(x=>x.id==='rhr'||x.id==='unirida'||x.id==='uni'&&x.k===2),tase:k>=2?2:M.some(x=>HOOG.includes(x.id))?1:0,jalgi:k===1&&!M.some(x=>HOOG.includes(x.id)),puhka:M.length>=3||M.length>=2&&eile.length>=2}}
 /* Kui raskelt kavas trenni teha: sama number läheb ettepanekusse, kava juurde ja päeva juhisesse. */
-const lagi=(i,tase)=>{const r=kavaRpe(i);return tase>=2?Math.min(r,5):tase===1?Math.min(r,onRaskeKK(i)?5:Math.max(5,r-2)):r};
+const lagi=(i,tase)=>{const r=kavaRpe(i);return tase>=2?Math.min(r,5):tase===1?Math.min(r,onRaskeKK(i)?5:Math.max(5,r-2),LIHAS>=4?6:10):r};
 const TAHTIS=i=>{const l=kavaLiik(i);return i.v||i.o?0:l==='Sparring'?5:l==='Jõud'?4:l==='Kardio'?(kavaRpe(i)>=7?3:1):2};
 const mitteLisa=(A,d)=>!!A.kavaLopp&&d>=edasi(A.kavaLopp,-13);
 /* Prognoos: mis on tehtud pluss mis on veel kavas, võrreldes nelja eelmise nädala keskmisega. Võrreldakse ainult siis, kui eelmised nädalad on kasutaja enda hinnanguga: pulsi järgi pakutud raskus tuleb madalam ja nädal paistaks siis alati liiga raske. */
@@ -28,7 +29,7 @@ function ettepanek(A,m,d){if(A.vait||A.labi||d.tase>=3||A.pea&&A.pea.tase<2||kav
  const valus=m.kohad.some(x=>x!=='Pea'),TT=omad(A).filter(x=>x.d===A.tana&&x.seos!=='soojendus'),K=A.kava.filter(i=>i.d===A.tana&&kavaLiik(i)!=='Juhendasin'&&!i.v&&!TT.some(x=>x.liik===kavaLiik(i)&&x.liik)),teeb=(r,pealk,read,miks)=>read.length?{r,pealk,read:read.map(([a,b])=>[a.replace(/ \+ /g,' ja '),b]),oli:read.map(x=>x[0].replace(/ \+ /g,' ja ')).join(' + '),uus:read.map(x=>x[1]).join(' + '),miks,muudab:read.map(x=>x[2]).filter(Boolean)}:null,J=(i,u)=>[...rida(i,u),i];
  if(d.puhka)return teeb('puhkus','Täna puhka',K.map(i=>J(i,kavaLiik(i)==='Sparring'?'Täna ära tee. Lepi treeneriga uus päev':kavaLiik(i)==='Kardio'&&kavaRpe(i)<=5?'20–30 min väga rahulikult või puhkus':'Täna ära tee')),d.pohjus);
  if(d.tase===2)return teeb('kerge','Tee täna ainult kerge trenn',K.filter(i=>i.o||kavaRpe(i)>5).map(i=>J(i,i.o?'Jäta ära':kavaLiik(i)==='Sparring'?'Sparringu asemel tehnika, kuni 5/10':`Rahulikult, kuni ${lagi(i,2)}/10`)),d.pohjus);
- if(d.tase===1){const Y0=K.filter(i=>lagi(i,1)<kavaRpe(i)),Y1=Y0.filter(i=>!i.o),Y=Y1.length?Y1:Y0;return teeb('kergemalt',Y.length===1?`Tee täna kergemalt: ${vaike(Y[0].n.split(',')[0])}`:'Tee täna kergemalt',Y.map(i=>J(i,`${valus&&kavaLiik(i)!=='Kardio'?'Ainult see, mis valu ei tee':'Sama trenn'}, kuni ${lagi(i,1)}/10`)),d.pohjus)}
+ if(d.tase===1){const ara=i=>OHTU&&i.o,kaal=i=>LIHAS>=4&&kavaLiik(i)==='Jõud',Y0=K.filter(i=>lagi(i,1)<kavaRpe(i)||ara(i)||kaal(i)),Y1=Y0.filter(i=>!i.o||ara(i)||kaal(i)),Y=Y1.length?Y1:Y0,E=teeb('kergemalt',Y.length&&Y.every(ara)?'Jäta õhtune trenn ära':Y.length===1?`Tee täna kergemalt: ${vaike(Y[0].n.split(',')[0])}`:'Tee täna kergemalt',Y.map(i=>J(i,ara(i)?'Jäta täna ära':kaal(i)?'Umbes 80% kaaludest':`${valus&&kavaLiik(i)!=='Kardio'?'Ainult see, mis valu ei tee':'Sama trenn'}, kuni ${lagi(i,1)}/10`)),d.pohjus);return E&&{...E,jaeta:Y.filter(ara)}}
  const jarjest=paeviJarjest(A),spar=K.some(i=>kavaLiik(i)==='Sparring'),O=nadalaOotus(A);
  if(jarjest>=7&&!spar&&!TT.length)return teeb('puhkepaev','Võta täna puhkepäev',K.map(i=>J(i,'Täna ära tee')),`Oled treeninud ${jarjest} päeva järjest.`);
  /* Nädala kohta üks kord, muidu tuleks sama jutt iga päev. */
