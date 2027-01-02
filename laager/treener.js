@@ -128,7 +128,7 @@ async function avaKava(t,v){const b=x=>Uint8Array.from(atob(x.replace(/-/g,'+').
 async function loeVoti(){const m=location.hash.match(/^#j=([\w-]{43})$/);if(!m)return;history.replaceState(null,'',location.pathname);if(!S.v){teade='Ava enne selles brauseris äpp oma isikliku lingiga, siis vajuta seda linki uuesti.';joonista();return}
  try{S.kokku=await avaKava((await (await fetch('kava.enc',{cache:'no-cache'})).text()).trim(),m[1]);S.kv=m[1];KOKKU=null;hoia();vaade='treener';teade='Valmis. Edaspidi uueneb kava siin ise, linke rohkem vaja ei ole.'}catch(z){teade=z instanceof TypeError?'Ühendust ei ole. Vajuta linki uuesti, kui levi on.':'Link ei sobi. Kopeeri see uuesti tervikuna.'}joonista();scrollTo(0,0)}
 addEventListener('hashchange',loeVoti);
-function korrasKokku(k){return k&&Array.isArray(k.lepped)&&k.lepped.length<400&&k.lepped.every(r=>Array.isArray(r)&&r.length===6&&r.every(tekst)&&[r[1],r[2]].every(d=>d===''||KPV.test(d)))&&Array.isArray(k.joon)&&k.joon.every(r=>KPV.test(r[0])&&typeof r[1]==='number')&&Array.isArray(k.kava)&&k.kava.every(r=>KPV.test(r[0])&&r.length===4&&r.every(tekst))}
+function korrasKokku(k){return k&&Array.isArray(k.lepped)&&k.lepped.length<400&&k.lepped.every(r=>Array.isArray(r)&&r.length===6&&r.every(tekst)&&[r[1],r[2]].every(d=>d===''||KPV.test(d)))&&Array.isArray(k.joon)&&k.joon.every(r=>KPV.test(r[0])&&typeof r[1]==='number')&&Array.isArray(k.kava)&&k.kava.every(r=>KPV.test(r[0])&&(r.length===4||r.length===5)&&r.every(tekst))}
 async function loeKokku(){const m=location.hash.match(/^#k=(?:([12])\.)?([\w-]{20,20000})$/);if(!m)return;history.replaceState(null,'',location.pathname);teade='';let kood=m[2];
  /* Pikk link tuleb kahes osas, järjekord ei loe. */
  if(m[1]){const O=JSON.parse(localStorage.getItem('laager-osad')||'{}');O[m[1]]=m[2];if(!O[1]||!O[2]){localStorage.setItem('laager-osad',JSON.stringify(O));teade=`Üks osa kokkulepetest on käes. Mine tagasi ja vajuta ka teist linki.`;joonista();scrollTo(0,0);return}kood=O[1]+O[2];localStorage.removeItem('laager-osad')}
@@ -136,7 +136,7 @@ async function loeKokku(){const m=location.hash.match(/^#k=(?:([12])\.)?([\w-]{2
 addEventListener('hashchange',loeKokku);
 const uusKokku=()=>KOKKU?`<section class="teade"><h2>Lisa kokkulepped siia telefoni?</h2><p>${KOKKU.lepped.length} rida: testid, kaal, jõusaali lisa ja matšinädal. Vajuta ainult siis, kui link tuli sulle endale Claude'ilt.</p><button class="pea" data-kokkujah>Lisa</button><button class="link" data-kokkuei>Ära lisa</button></section>`:'';
 const joonPeale=(J,K)=>K?J.map(([d,k])=>[d,(K.joon.find(x=>x[0]===d)||[d,k])[1]]):J;
-const kokkuKava=(L,K)=>K?L.map(i=>{const m=K.kava.find(x=>x[0]===i.d&&x[1]===i.n);return m?{...i,t:m[2]||i.t,j:m[3]}:i}):L;
+const kokkuKava=(L,K)=>K?L.map(i=>{const m=K.kava.find(x=>x[0]===i.d&&x[1]===i.n);return m?{...i,n:m[4]||i.n,t:m[2]||i.t,j:m[3]}:i}):L;
 
 document.addEventListener('input',x=>{if(x.target.id==='testv'&&TE)TE.v=x.target.value});
 document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b||!S.seis)return;const d=b.dataset,y=scrollY;let fookusele='';
